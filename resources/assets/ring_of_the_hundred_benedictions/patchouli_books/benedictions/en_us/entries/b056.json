@@ -1,0 +1,20 @@
+{
+  "name": "肌肉无力",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 56,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "肌肉无力",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()使用盾牌抵挡伤害的时候概率会反伤"
+    }
+  ]
+}

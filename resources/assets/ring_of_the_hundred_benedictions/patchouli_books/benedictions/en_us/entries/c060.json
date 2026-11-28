@@ -1,0 +1,16 @@
+{
+  "name": "溢出负重",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 60,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "溢出负重",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：玩家背包内存放的物品超过一定数量，移动速度会降低，摔落伤害增加"
+    }
+  ]
+}

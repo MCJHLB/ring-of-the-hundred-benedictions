@@ -1,0 +1,16 @@
+{
+  "name": "贪婪锁链",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 36,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "贪婪锁链",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：宝箱中无法开出高级战利品"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "数值溢出",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 60,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "数值溢出",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()玩家背包内存放的物品超过一定数量，移动速度、摔落伤害会随超出的物品数量而增加"
+    }
+  ]
+}

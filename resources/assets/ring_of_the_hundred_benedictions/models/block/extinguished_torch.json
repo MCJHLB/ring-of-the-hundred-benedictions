@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_torch",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "torch": "ring_of_the_hundred_benedictions:block/extinguished_torch"
+  }
+}

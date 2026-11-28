@@ -1,0 +1,16 @@
+{
+  "name": "均衡饮食",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "均衡饮食",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：某一食物食用过多会减少饥饿值回复"
+    }
+  ]
+}

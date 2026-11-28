@@ -1,0 +1,20 @@
+{
+  "name": "此消彼长",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 66,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "此消彼长",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()你每获得一个正面buff，缩短你身上已有的debuff的时长，并延长你身上buff的时长"
+    }
+  ]
+}

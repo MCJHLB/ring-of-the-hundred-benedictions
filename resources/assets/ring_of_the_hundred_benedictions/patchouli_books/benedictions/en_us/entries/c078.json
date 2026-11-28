@@ -1,0 +1,16 @@
+{
+  "name": "滑雪冒险",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 78,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "滑雪冒险",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：在寒冷群系，所有方块上施加冰块效果"
+    }
+  ]
+}

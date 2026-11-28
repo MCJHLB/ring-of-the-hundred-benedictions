@@ -1,0 +1,16 @@
+{
+  "name": "结束时刻",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "结束时刻",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：末影龙出现会播放越来越好remix并添加后处理效果"
+    }
+  ]
+}

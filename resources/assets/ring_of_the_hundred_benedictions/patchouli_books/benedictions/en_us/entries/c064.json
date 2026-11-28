@@ -1,0 +1,16 @@
+{
+  "name": "花样出招",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 64,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "花样出招",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：玩家要轮流使用不同攻击手段才可对特定生物造成伤害"
+    }
+  ]
+}

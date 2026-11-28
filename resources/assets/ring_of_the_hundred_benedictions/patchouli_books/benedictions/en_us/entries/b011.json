@@ -1,0 +1,20 @@
+{
+  "name": "笨拙神农",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "笨拙神农",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()玩家在地上走有几率催熟农作物"
+    }
+  ]
+}

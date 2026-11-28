@@ -1,0 +1,16 @@
+{
+  "name": "爱好奢靡",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 50,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "爱好奢靡",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：只有打上盔甲纹饰的盔甲才能被使用"
+    }
+  ]
+}

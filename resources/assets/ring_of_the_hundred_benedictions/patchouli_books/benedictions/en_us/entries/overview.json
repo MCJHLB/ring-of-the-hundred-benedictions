@@ -1,0 +1,24 @@
+{
+  "name": "典籍总览",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:overview",
+  "read_by_default": true,
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝之戒：$()戴上之人将接受一百条神祝，详见「神祝」章节。$(br2)$(#AA2222)百咒之戒：$()戴上之人将承受一百个恶咒，详见「恶咒」章节。"
+    },
+    {
+      "type": "spotlight",
+      "title": "神祝之戒",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "无尽的混沌终焉之物，戴上之人必要接受百种神祝。"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)现作者：$()M_JLB（与 MC 百科中发布本模组之人为同一人）$(br)$(#C9A227)原作：$()Ring of the Hundred Curses，原作者 KalebLangly$(br)许可证：GPL-3.0（见包内 LICENSE）"
+    }
+  ]
+}

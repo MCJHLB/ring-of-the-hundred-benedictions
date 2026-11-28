@@ -1,0 +1,16 @@
+{
+  "name": "被刺高手",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 24,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "被刺高手",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：玩家潜行时，受到的伤害翻倍"
+    }
+  ]
+}

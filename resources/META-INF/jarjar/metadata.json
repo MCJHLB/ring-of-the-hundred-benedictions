@@ -1,0 +1,28 @@
+{
+  "jars": [
+    {
+      "identifier": {
+        "group": "com.kaleblangley",
+        "artifact": "ring_of_the_hundred_curses"
+      },
+      "version": {
+        "range": "[1.1,)",
+        "artifactVersion": "1.1"
+      },
+      "path": "META-INF/jarjar/ring_of_the_hundred_curses-1.1-compat.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "io.github.llamalad7",
+        "artifact": "mixinextras-forge"
+      },
+      "version": {
+        "range": "[0.3.6,)",
+        "artifactVersion": "0.3.6"
+      },
+      "path": "META-INF/jarjar/mixinextras-forge-0.3.6.jar",
+      "isObfuscated": false
+    }
+  ]
+}

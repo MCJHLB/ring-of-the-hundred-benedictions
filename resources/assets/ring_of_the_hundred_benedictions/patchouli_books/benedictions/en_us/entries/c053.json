@@ -1,0 +1,16 @@
+{
+  "name": "迷失方向",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 53,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "迷失方向",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：地图和指南针将无法使用"
+    }
+  ]
+}

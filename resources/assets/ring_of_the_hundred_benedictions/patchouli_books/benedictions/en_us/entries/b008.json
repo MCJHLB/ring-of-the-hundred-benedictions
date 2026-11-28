@@ -1,0 +1,20 @@
+{
+  "name": "神愈之力",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "神愈之力",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()受到伤害概率获得临时血量"
+    }
+  ]
+}

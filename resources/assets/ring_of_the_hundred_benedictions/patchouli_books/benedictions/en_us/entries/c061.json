@@ -1,0 +1,16 @@
+{
+  "name": "过度治疗",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 61,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "过度治疗",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：使用治疗道具时，有概率使玩家短时间内无法再次治疗"
+    }
+  ]
+}

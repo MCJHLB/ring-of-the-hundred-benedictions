@@ -1,0 +1,16 @@
+{
+  "name": "破裂之门",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 74,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "破裂之门",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：传送门是一次性的，使用了之后会炸裂"
+    }
+  ]
+}

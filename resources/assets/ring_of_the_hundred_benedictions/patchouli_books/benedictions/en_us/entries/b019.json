@@ -1,0 +1,20 @@
+{
+  "name": "商贸之神",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "商贸之神",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()与村民交易完物品后概率被换成双倍于交易价格的绿宝石"
+    }
+  ]
+}

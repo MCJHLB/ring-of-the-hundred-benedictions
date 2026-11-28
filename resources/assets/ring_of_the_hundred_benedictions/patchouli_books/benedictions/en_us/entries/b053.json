@@ -1,0 +1,20 @@
+{
+  "name": "我听到了【方向】的回响",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 53,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "我听到了【方向】的回响",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()将探险者地图和指南针丢在一起将会被传送到目标地点"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "集群意识",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 41,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "集群意识",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：击杀怪物后，概率性会原地生成一个同样的怪物"
+    }
+  ]
+}

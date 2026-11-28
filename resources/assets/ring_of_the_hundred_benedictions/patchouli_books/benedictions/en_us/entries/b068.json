@@ -1,0 +1,20 @@
+{
+  "name": "愈战愈勇",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 68,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "愈战愈勇",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()如果被一种生物打死了复活之后再遇见这种生物会有buff"
+    }
+  ]
+}

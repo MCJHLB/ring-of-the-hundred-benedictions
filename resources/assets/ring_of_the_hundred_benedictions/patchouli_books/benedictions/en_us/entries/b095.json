@@ -1,0 +1,20 @@
+{
+  "name": "液态之主",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 95,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "液态之主",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()流体中游泳速度增加，液面以下无伤害"
+    }
+  ]
+}

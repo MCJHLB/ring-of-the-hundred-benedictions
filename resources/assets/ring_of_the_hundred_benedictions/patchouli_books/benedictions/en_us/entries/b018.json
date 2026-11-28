@@ -1,0 +1,20 @@
+{
+  "name": "金钟罩，铁布衫",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "金钟罩，铁布衫",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()为玩家添加远程保护机制和近战减伤"
+    }
+  ]
+}

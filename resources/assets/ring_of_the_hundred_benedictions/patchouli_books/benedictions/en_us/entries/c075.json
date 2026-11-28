@@ -1,0 +1,16 @@
+{
+  "name": "盾牌在右",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 75,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "盾牌在右",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：副手无法使用盾牌"
+    }
+  ]
+}

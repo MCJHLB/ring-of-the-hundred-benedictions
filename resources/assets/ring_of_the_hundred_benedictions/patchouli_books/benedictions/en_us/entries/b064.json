@@ -1,0 +1,20 @@
+{
+  "name": "花样接招",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 64,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "花样接招",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()怪物要轮流使用不同攻击手段才可对玩家造成伤害"
+    }
+  ]
+}

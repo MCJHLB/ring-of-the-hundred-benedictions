@@ -1,0 +1,20 @@
+{
+  "name": "过度治疗",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 61,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "过度治疗",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()使用治疗道具时，若有效果残留，则使玩家下次受伤时继承该效果"
+    }
+  ]
+}

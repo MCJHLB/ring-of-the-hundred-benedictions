@@ -1,0 +1,20 @@
+{
+  "name": "利维坦之祝",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "利维坦之祝",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()钓鱼有概率钓上来好东西"
+    }
+  ]
+}

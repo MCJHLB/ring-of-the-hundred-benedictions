@@ -1,0 +1,20 @@
+{
+  "name": "独生子",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 41,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "独生子",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()击杀怪物后，概率性会原地生成一个头顶有花的铁傀儡"
+    }
+  ]
+}

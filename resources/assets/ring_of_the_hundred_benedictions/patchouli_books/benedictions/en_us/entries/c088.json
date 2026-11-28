@@ -1,0 +1,16 @@
+{
+  "name": "失衡武器",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 88,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "失衡武器",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：武器的攻击力在每次攻击时概率减少"
+    }
+  ]
+}

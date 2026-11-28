@@ -1,0 +1,16 @@
+{
+  "name": "时空破缺",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 87,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "时空破缺",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：你每次投出末影珍珠都会刷出末影螨来咬你"
+    }
+  ]
+}

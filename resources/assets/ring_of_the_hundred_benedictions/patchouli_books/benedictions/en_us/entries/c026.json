@@ -1,0 +1,16 @@
+{
+  "name": "血肉崩溃",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 26,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "血肉崩溃",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：以部分的生命值，饥饿值重生"
+    }
+  ]
+}

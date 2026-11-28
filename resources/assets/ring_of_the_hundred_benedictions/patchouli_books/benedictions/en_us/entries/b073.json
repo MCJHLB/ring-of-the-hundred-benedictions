@@ -1,0 +1,20 @@
+{
+  "name": "碎碎平安",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 73,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "碎碎平安",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()末影之眼碎裂时会将玩家传送到最近的末地传送门旁"
+    }
+  ]
+}

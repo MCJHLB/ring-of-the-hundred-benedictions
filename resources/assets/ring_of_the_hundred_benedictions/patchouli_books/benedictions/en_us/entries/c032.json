@@ -1,0 +1,16 @@
+{
+  "name": "新鲜武器",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 32,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "新鲜武器",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：武器耐久越低伤害越低"
+    }
+  ]
+}

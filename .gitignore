@@ -1,0 +1,13 @@
+# Build output
+out/
+*.class
+libs/
+*.jar
+!resources/META-INF/mods.toml
+
+# Script/intermediate artifacts
+err*.txt
+*.log
+__pycache__/
+.vs/
+.idea/

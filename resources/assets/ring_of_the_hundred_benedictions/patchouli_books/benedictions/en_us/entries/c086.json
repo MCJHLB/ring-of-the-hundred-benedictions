@@ -1,0 +1,16 @@
+{
+  "name": "时空紊乱",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 86,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "时空紊乱",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：通过传送门时有概率被传送到目标的任意附近位置"
+    }
+  ]
+}

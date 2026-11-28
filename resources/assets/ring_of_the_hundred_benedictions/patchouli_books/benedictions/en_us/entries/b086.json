@@ -1,0 +1,20 @@
+{
+  "name": "时空紊乱",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 86,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "时空紊乱",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()通过传送门时有概率被传送到目标的任意附近位置"
+    }
+  ]
+}

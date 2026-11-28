@@ -1,0 +1,20 @@
+{
+  "name": "饱腹盛世",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "饱腹盛世",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()饱食度低于或高于一定值都会获得buff"
+    }
+  ]
+}

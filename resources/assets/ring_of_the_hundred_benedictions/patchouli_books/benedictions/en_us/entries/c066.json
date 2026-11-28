@@ -1,0 +1,16 @@
+{
+  "name": "药效冲突",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 66,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "药效冲突",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：你每获得一个正面buff，缩短你身上已有的buff的时长，并延长你身上debuff的时长"
+    }
+  ]
+}

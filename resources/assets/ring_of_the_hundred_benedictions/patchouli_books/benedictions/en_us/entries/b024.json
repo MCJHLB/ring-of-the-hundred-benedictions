@@ -1,0 +1,20 @@
+{
+  "name": "背刺高手",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 24,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "背刺高手",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()玩家潜行时，攻击的伤害翻倍"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "敌我不分",
+  "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+  "category": "ring_of_the_hundred_benedictions:curses",
+  "read_by_default": true,
+  "sortnum": 33,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "敌我不分",
+      "item": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
+      "scale": 1.0,
+      "text": "$(#AA2222)触发恶咒：$()触发诅咒：附有忠诚的三叉戟有一定概率会在返回时伤害玩家"
+    }
+  ]
+}

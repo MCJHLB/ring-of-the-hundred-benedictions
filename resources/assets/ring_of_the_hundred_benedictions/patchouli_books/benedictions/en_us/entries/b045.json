@@ -1,0 +1,20 @@
+{
+  "name": "盗窃之神",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 45,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "盗窃之神",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()玩家在掠夺者营地与村庄打开战利品箱时会使掠夺者和村民远离"
+    }
+  ]
+}

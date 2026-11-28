@@ -1,0 +1,706 @@
+{
+  "modId": "ring_of_the_hundred_benedictions",
+  "version": "1.1",
+  "blessings": [
+    {
+      "index": 1,
+      "id": "abandoned_by_poseidon",
+      "name": "海神之子",
+      "trigger": "佩戴神祝之戒",
+      "effect": "钓上来的是矿石概率大幅度提高"
+    },
+    {
+      "index": 2,
+      "id": "backpack_limit",
+      "name": "背包扩充",
+      "trigger": "佩戴神祝之戒",
+      "effect": "堆叠上限增加"
+    },
+    {
+      "index": 3,
+      "id": "bad_luck",
+      "name": "幸运附体",
+      "trigger": "佩戴神祝之戒",
+      "effect": "挖掘矿物时时运附魔概率效果翻倍"
+    },
+    {
+      "index": 4,
+      "id": "balanced_diet",
+      "name": "饕餮之子",
+      "trigger": "佩戴神祝之戒",
+      "effect": "某一食物食用过多会增加饥饿值上限"
+    },
+    {
+      "index": 5,
+      "id": "bargaining_power",
+      "name": "以礼服人",
+      "trigger": "佩戴神祝之戒",
+      "effect": "交易生物血量越高价格越便宜"
+    },
+    {
+      "index": 6,
+      "id": "barren_harvest",
+      "name": "丰收之年",
+      "trigger": "佩戴神祝之戒",
+      "effect": "作物的掉落概率改为掉落在持有下界合金锄时掉落翻倍"
+    },
+    {
+      "index": 7,
+      "id": "befuddled_artisan",
+      "name": "工匠之神",
+      "trigger": "佩戴神祝之戒",
+      "effect": "合成的物品概率增加耐久上限或数量"
+    },
+    {
+      "index": 8,
+      "id": "bleeding_wound",
+      "name": "神愈之力",
+      "trigger": "佩戴神祝之戒",
+      "effect": "受到伤害概率获得临时血量"
+    },
+    {
+      "index": 9,
+      "id": "blood_and_flesh",
+      "name": "血肉之神",
+      "trigger": "佩戴神祝之戒",
+      "effect": "每一次受伤额外增加最大生命值部分百分比的临时血量"
+    },
+    {
+      "index": 10,
+      "id": "cafeteria_lady",
+      "name": "五星大厨",
+      "trigger": "佩戴神祝之戒",
+      "effect": "重生锚每次充能填充数量总为4"
+    },
+    {
+      "index": 11,
+      "id": "clumsy_farmer",
+      "name": "笨拙神农",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家在地上走有几率催熟农作物"
+    },
+    {
+      "index": 12,
+      "id": "curse_of_misfortune",
+      "name": "幸运神祝",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家造成的掉落物计算会多次判定，取最好的结果"
+    },
+    {
+      "index": 13,
+      "id": "customs_clearance",
+      "name": "网上下单",
+      "trigger": "佩戴神祝之戒",
+      "effect": "村民的高级交易时如果在y>0的方块上将会有10%的优惠"
+    },
+    {
+      "index": 14,
+      "id": "deafening",
+      "name": "悄无声息",
+      "trigger": "佩戴神祝之戒",
+      "effect": "一定需要将回想碎片丢到幽匿尖啸体上才能召唤监守者"
+    },
+    {
+      "index": 15,
+      "id": "deep_sea_entanglement",
+      "name": "五旡朝元",
+      "trigger": "佩戴神祝之戒",
+      "effect": "游泳无时间限制，氧气值永远不消耗"
+    },
+    {
+      "index": 16,
+      "id": "depth_charge",
+      "name": "利维坦之祝",
+      "trigger": "佩戴神祝之戒",
+      "effect": "钓鱼有概率钓上来好东西"
+    },
+    {
+      "index": 17,
+      "id": "dilapidated_warrior",
+      "name": "背水一战",
+      "trigger": "佩戴神祝之戒",
+      "effect": "穿戴装备的耐久值越低，提供的护甲值越高"
+    },
+    {
+      "index": 18,
+      "id": "distant_deflection",
+      "name": "金钟罩，铁布衫",
+      "trigger": "佩戴神祝之戒",
+      "effect": "为玩家添加远程保护机制和近战减伤"
+    },
+    {
+      "index": 19,
+      "id": "dodgy_merchant",
+      "name": "商贸之神",
+      "trigger": "佩戴神祝之戒",
+      "effect": "与村民交易完物品后概率被换成双倍于交易价格的绿宝石"
+    },
+    {
+      "index": 20,
+      "id": "draconic_favor",
+      "name": "龙阳之好",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家释放白色投掷物时，末影龙一定会收到伤害"
+    },
+    {
+      "index": 21,
+      "id": "end_water_ban",
+      "name": "炎融于水",
+      "trigger": "佩戴神祝之戒",
+      "effect": "下界能放水"
+    },
+    {
+      "index": 22,
+      "id": "ending_moment",
+      "name": "结束时刻",
+      "trigger": "佩戴神祝之戒",
+      "effect": "末影龙出现会播放越来越好remix并添加后处理效果"
+    },
+    {
+      "index": 23,
+      "id": "endless_quiz",
+      "name": "熟能生巧",
+      "trigger": "佩戴神祝之戒",
+      "effect": "当玩家每天对同一种武器附魔次数过多后，附魔效果的等级上升"
+    },
+    {
+      "index": 24,
+      "id": "exposed_weakness",
+      "name": "背刺高手",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家潜行时，攻击的伤害翻倍"
+    },
+    {
+      "index": 25,
+      "id": "feast_or_famine",
+      "name": "饱腹盛世",
+      "trigger": "佩戴神祝之戒",
+      "effect": "饱食度低于或高于一定值都会获得buff"
+    },
+    {
+      "index": 26,
+      "id": "flesh_collapse",
+      "name": "方休之力",
+      "trigger": "佩戴神祝之戒",
+      "effect": "以部分的生命值，饥饿值重生"
+    },
+    {
+      "index": 27,
+      "id": "focus_disturbance",
+      "name": "悟道之期",
+      "trigger": "佩戴神祝之戒",
+      "effect": "攻击，制作物品概率翻倍"
+    },
+    {
+      "index": 28,
+      "id": "food_coma",
+      "name": "狂野男性",
+      "trigger": "佩戴神祝之戒",
+      "effect": "吃东西速度翻倍"
+    },
+    {
+      "index": 29,
+      "id": "fragile_armor",
+      "name": "坚韧护甲",
+      "trigger": "佩戴神祝之戒",
+      "effect": "增加护甲给予的盔甲值与韧性"
+    },
+    {
+      "index": 30,
+      "id": "fragile_body",
+      "name": "破碎之神",
+      "trigger": "佩戴神祝之戒",
+      "effect": "摔落伤害100%被消除"
+    },
+    {
+      "index": 31,
+      "id": "fragile_life",
+      "name": "三清之力",
+      "trigger": "佩戴神祝之戒",
+      "effect": "固定生命值翻倍"
+    },
+    {
+      "index": 32,
+      "id": "fresh_weapon",
+      "name": "尘封帝器",
+      "trigger": "佩戴神祝之戒",
+      "effect": "武器耐久越低伤害越高"
+    },
+    {
+      "index": 33,
+      "id": "friend_or_foe",
+      "name": "敌我不分",
+      "trigger": "佩戴神祝之戒",
+      "effect": "附有忠诚的三叉戟有一定概率会在返回时徘徊一次"
+    },
+    {
+      "index": 34,
+      "id": "full_power",
+      "name": "轻松回响",
+      "trigger": "佩戴神祝之戒",
+      "effect": "武器随时都可以以满蓄力状态使用"
+    },
+    {
+      "index": 35,
+      "id": "greedy_eating",
+      "name": "饕餮之胃",
+      "trigger": "佩戴神祝之戒",
+      "effect": "增加食物获得的饱食度"
+    },
+    {
+      "index": 36,
+      "id": "greedy_lock",
+      "name": "勇者之力",
+      "trigger": "佩戴神祝之戒",
+      "effect": "宝箱中开出的高级战利品数量翻倍"
+    },
+    {
+      "index": 37,
+      "id": "greedy_tome",
+      "name": "慷慨之书",
+      "trigger": "佩戴神祝之戒",
+      "effect": "附魔台所得的的附魔效果翻倍"
+    },
+    {
+      "index": 38,
+      "id": "grinding_wear",
+      "name": "打磨修复",
+      "trigger": "佩戴神祝之戒",
+      "effect": "砂轮会增加耐久值"
+    },
+    {
+      "index": 39,
+      "id": "heavy_shackles",
+      "name": "愈重愈轻",
+      "trigger": "佩戴神祝之戒",
+      "effect": "装备重量提升移速"
+    },
+    {
+      "index": 40,
+      "id": "hollow_stomach",
+      "name": "饱腹之幻",
+      "trigger": "佩戴神祝之戒",
+      "effect": "增加饱食度上限"
+    },
+    {
+      "index": 41,
+      "id": "horde_mind",
+      "name": "独生子",
+      "trigger": "佩戴神祝之戒",
+      "effect": "击杀怪物后，概率性会原地生成一个头顶有花的铁傀儡"
+    },
+    {
+      "index": 42,
+      "id": "hostile_flora",
+      "name": "自然之神",
+      "trigger": "佩戴神祝之戒",
+      "effect": "经过植物概率获得其馈赠"
+    },
+    {
+      "index": 43,
+      "id": "hypocrisy_body",
+      "name": "盘古之躯",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家的无敌帧翻倍"
+    },
+    {
+      "index": 44,
+      "id": "ice_rink",
+      "name": "滑水赛场",
+      "trigger": "佩戴神祝之戒",
+      "effect": "雨天方块阻力减小"
+    },
+    {
+      "index": 45,
+      "id": "incompetent_thief",
+      "name": "盗窃之神",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家在掠夺者营地与村庄打开战利品箱时会使掠夺者和村民远离"
+    },
+    {
+      "index": 46,
+      "id": "justified_combat",
+      "name": "礼仪之邦",
+      "trigger": "佩戴神祝之戒",
+      "effect": "怪物不能攻击未攻击自己的玩家"
+    },
+    {
+      "index": 47,
+      "id": "lack_of_oxygen",
+      "name": "神不需氧",
+      "trigger": "佩戴神祝之戒",
+      "effect": "没有地方会造成缺氧"
+    },
+    {
+      "index": 48,
+      "id": "lactose_intolerance",
+      "name": "我是奶牛",
+      "trigger": "佩戴神祝之戒",
+      "effect": "你通过牛奶只能解除负面效果"
+    },
+    {
+      "index": 49,
+      "id": "lava_sacrifice",
+      "name": "我听到了【坟地】的回响",
+      "trigger": "佩戴神祝之戒",
+      "effect": "处于下界濒死时被攻击会使攻击者死亡"
+    },
+    {
+      "index": 50,
+      "id": "lavish_taste",
+      "name": "爱好奢靡",
+      "trigger": "佩戴神祝之戒",
+      "effect": "打上盔甲纹饰的盔甲所有效果翻倍"
+    },
+    {
+      "index": 51,
+      "id": "lonely_master",
+      "name": "世界之主",
+      "trigger": "佩戴神祝之戒",
+      "effect": "可以空手右键驯服生物"
+    },
+    {
+      "index": 52,
+      "id": "loss_of_synchronicity",
+      "name": "弱者愈强",
+      "trigger": "佩戴神祝之戒",
+      "effect": "生命值降低时同时导致攻击力升高"
+    },
+    {
+      "index": 53,
+      "id": "lost_direction",
+      "name": "我听到了【方向】的回响",
+      "trigger": "佩戴神祝之戒",
+      "effect": "将探险者地图和指南针丢在一起将会被传送到目标地点"
+    },
+    {
+      "index": 54,
+      "id": "mirage",
+      "name": "海市蜃楼",
+      "trigger": "佩戴神祝之戒",
+      "effect": "概率看到远处出现结构，但并不是真的直接传送到该建筑/结构，若非海市蜃楼，不改变原珍珠效果"
+    },
+    {
+      "index": 55,
+      "id": "misstep_peril",
+      "name": "失足之惊",
+      "trigger": "佩戴神祝之戒",
+      "effect": "潜行到边缘后不慎坠落将会下落3格后被传送回原位"
+    },
+    {
+      "index": 56,
+      "id": "muscle_weakness",
+      "name": "肌肉无力",
+      "trigger": "佩戴神祝之戒",
+      "effect": "使用盾牌抵挡伤害的时候概率会反伤"
+    },
+    {
+      "index": 57,
+      "id": "neurological_degeneration",
+      "name": "灾厄退行",
+      "trigger": "佩戴神祝之戒",
+      "effect": "重生后获得正面效果60秒"
+    },
+    {
+      "index": 58,
+      "id": "no_shelter",
+      "name": "无处藏身",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家的近战攻击可以穿透方块进行判定"
+    },
+    {
+      "index": 59,
+      "id": "outline_master",
+      "name": "百步穿杨",
+      "trigger": "佩戴神祝之戒",
+      "effect": "弓的偏转角消失"
+    },
+    {
+      "index": 60,
+      "id": "overburdened",
+      "name": "数值溢出",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家背包内存放的物品超过一定数量，移动速度、摔落伤害会随超出的物品数量而增加"
+    },
+    {
+      "index": 61,
+      "id": "overhealing",
+      "name": "过度治疗",
+      "trigger": "佩戴神祝之戒",
+      "effect": "使用治疗道具时，若有效果残留，则使玩家下次受伤时继承该效果"
+    },
+    {
+      "index": 62,
+      "id": "overzealous_growth",
+      "name": "自然生长",
+      "trigger": "佩戴神祝之戒",
+      "effect": "作物施肥时概率翻倍提升生长阶段，施肥越多概率越大"
+    },
+    {
+      "index": 63,
+      "id": "oxygen_deprivation",
+      "name": "二次呼吸",
+      "trigger": "佩戴神祝之戒",
+      "effect": "跑步增加氧气上限"
+    },
+    {
+      "index": 64,
+      "id": "patterned_assault",
+      "name": "花样接招",
+      "trigger": "佩戴神祝之戒",
+      "effect": "怪物要轮流使用不同攻击手段才可对玩家造成伤害"
+    },
+    {
+      "index": 65,
+      "id": "phantom_gift",
+      "name": "幻翼赠礼",
+      "trigger": "佩戴神祝之戒",
+      "effect": "每晚必刷新幻翼，幻翼会空投随机战利品"
+    },
+    {
+      "index": 66,
+      "id": "potion_conflicts",
+      "name": "此消彼长",
+      "trigger": "佩戴神祝之戒",
+      "effect": "你每获得一个正面buff，缩短你身上已有的debuff的时长，并延长你身上buff的时长"
+    },
+    {
+      "index": 67,
+      "id": "pressure_disorder",
+      "name": "现实气压",
+      "trigger": "佩戴神祝之戒",
+      "effect": "进入过高或过低的位置，导致移动和跳跃能力增加或减弱"
+    },
+    {
+      "index": 68,
+      "id": "ptsd",
+      "name": "愈战愈勇",
+      "trigger": "佩戴神祝之戒",
+      "effect": "如果被一种生物打死了复活之后再遇见这种生物会有buff"
+    },
+    {
+      "index": 69,
+      "id": "pulmonary_fibrosis",
+      "name": "肺机械化",
+      "trigger": "佩戴神祝之戒",
+      "effect": "氧气值增加"
+    },
+    {
+      "index": 70,
+      "id": "reborn_wrath",
+      "name": "复生怒火",
+      "trigger": "佩戴神祝之戒",
+      "effect": "每次打boss死了后玩家不仅回满血还会变得更强"
+    },
+    {
+      "index": 71,
+      "id": "regeneration_ban",
+      "name": "再生通卡",
+      "trigger": "佩戴神祝之戒",
+      "effect": "你获得的瞬间恢复效果会翻倍生效"
+    },
+    {
+      "index": 72,
+      "id": "rotting_hunger",
+      "name": "点腐为鲜",
+      "trigger": "佩戴神祝之戒",
+      "effect": "腐肉在背包中存放时间过长会变质成的任意食物"
+    },
+    {
+      "index": 73,
+      "id": "shattered_eye",
+      "name": "碎碎平安",
+      "trigger": "佩戴神祝之戒",
+      "effect": "末影之眼碎裂时会将玩家传送到最近的末地传送门旁"
+    },
+    {
+      "index": 74,
+      "id": "shattered_portal",
+      "name": "最后一舞",
+      "trigger": "佩戴神祝之戒",
+      "effect": "废弃传送门是一次性的，使用了之后会炸裂"
+    },
+    {
+      "index": 75,
+      "id": "shield_on_the_right",
+      "name": "盾牌护佑",
+      "trigger": "佩戴神祝之戒",
+      "effect": "盾牌在玩家身上的任何位置皆可使用"
+    },
+    {
+      "index": 76,
+      "id": "single_purpose_tools",
+      "name": "专事专办",
+      "trigger": "佩戴神祝之戒",
+      "effect": "工具干对应的事情效率翻倍"
+    },
+    {
+      "index": 77,
+      "id": "sleepless_nights",
+      "name": "倒头就睡",
+      "trigger": "佩戴神祝之戒",
+      "effect": "可在任何地点睡觉"
+    },
+    {
+      "index": 78,
+      "id": "slippery_adventure",
+      "name": "滑雪冒险",
+      "trigger": "佩戴神祝之戒",
+      "effect": "在寒冷群系，所有方块上施加冰块效果"
+    },
+    {
+      "index": 79,
+      "id": "slow_recovery",
+      "name": "世界修复",
+      "trigger": "佩戴神祝之戒",
+      "effect": "除怪物外均可自然回血"
+    },
+    {
+      "index": 80,
+      "id": "sluggish_hands",
+      "name": "迟钝方块",
+      "trigger": "佩戴神祝之戒",
+      "effect": "提高挖掘速度"
+    },
+    {
+      "index": 81,
+      "id": "social_paradox",
+      "name": "祖父悖论",
+      "trigger": "佩戴神祝之戒",
+      "effect": "判定无法重生时会回退到死亡前并恢复满状态"
+    },
+    {
+      "index": 82,
+      "id": "soul_suppression",
+      "name": "灵魂压制",
+      "trigger": "佩戴神祝之戒",
+      "effect": "减少地对生物的移动速度"
+    },
+    {
+      "index": 83,
+      "id": "starry_path",
+      "name": "星光大道",
+      "trigger": "佩戴神祝之戒",
+      "effect": "玩家自身可发光"
+    },
+    {
+      "index": 84,
+      "id": "terrible_cook",
+      "name": "美妙厨师",
+      "trigger": "佩戴神祝之戒",
+      "effect": "饭菜概率变成迷之炖菜"
+    },
+    {
+      "index": 85,
+      "id": "thunderbound_oath",
+      "name": "雷神之友",
+      "trigger": "佩戴神祝之戒",
+      "effect": "0%概率被雷击中"
+    },
+    {
+      "index": 86,
+      "id": "time_distortion",
+      "name": "时空紊乱",
+      "trigger": "佩戴神祝之戒",
+      "effect": "通过传送门时有概率被传送到目标的任意附近位置"
+    },
+    {
+      "index": 87,
+      "id": "time_rift",
+      "name": "时空破缺",
+      "trigger": "佩戴神祝之戒",
+      "effect": "你每次投出末影珍珠都会刷出末影螨来保护你"
+    },
+    {
+      "index": 88,
+      "id": "unbalanced_weapon",
+      "name": "失衡武器",
+      "trigger": "佩戴神祝之戒",
+      "effect": "武器的攻击力在每次攻击时概率增加"
+    },
+    {
+      "index": 89,
+      "id": "unfair_trader",
+      "name": "无良买家",
+      "trigger": "佩戴神祝之戒",
+      "effect": "猪灵有概率会取走黄金但在以物易物后将黄金返还"
+    },
+    {
+      "index": 90,
+      "id": "united_adversaries",
+      "name": "狐假虎威",
+      "trigger": "佩戴神祝之戒",
+      "effect": "附近对玩家有仇恨的生物越多，玩家的攻击伤害越高"
+    },
+    {
+      "index": 91,
+      "id": "unlit_objects",
+      "name": "光明之主",
+      "trigger": "佩戴神祝之戒",
+      "effect": "放置的火把，营火亮度范围翻倍"
+    },
+    {
+      "index": 92,
+      "id": "water_shackles",
+      "name": "远古守卫者的希望",
+      "trigger": "佩戴神祝之戒",
+      "effect": "下水增速"
+    },
+    {
+      "index": 93,
+      "id": "weak_magic_constitution",
+      "name": "魔神体质",
+      "trigger": "佩戴神祝之戒",
+      "effect": "带有伴生附魔"
+    },
+    {
+      "index": 94,
+      "id": "weak_stomach",
+      "name": "恶魔之胃",
+      "trigger": "佩戴神祝之戒",
+      "effect": "生肉有buff"
+    },
+    {
+      "index": 95,
+      "id": "weak_swimmer",
+      "name": "液态之主",
+      "trigger": "佩戴神祝之戒",
+      "effect": "流体中游泳速度增加，液面以下无伤害"
+    },
+    {
+      "index": 96,
+      "id": "weak_wall",
+      "name": "羸弱之敌",
+      "trigger": "佩戴神祝之戒",
+      "effect": "敌人攻击你时会不断消耗敌人血量"
+    },
+    {
+      "index": 97,
+      "id": "weakened_strikes",
+      "name": "削弱打击",
+      "trigger": "佩戴神祝之戒",
+      "effect": "敌人对你造成伤害更少"
+    },
+    {
+      "index": 98,
+      "id": "weaponless",
+      "name": "史蒂夫之手",
+      "trigger": "佩戴神祝之戒",
+      "effect": "手能撸一切方块"
+    },
+    {
+      "index": 99,
+      "id": "world_against",
+      "name": "世界之主",
+      "trigger": "佩戴神祝之戒",
+      "effect": "非敌对生物对你有亲近性"
+    },
+    {
+      "index": 100,
+      "id": "worm_hoard",
+      "name": "蛀虫秘藏",
+      "trigger": "佩戴神祝之戒",
+      "effect": "击杀蠹虫有概率掉落任意战利品"
+    }
+  ]
+}

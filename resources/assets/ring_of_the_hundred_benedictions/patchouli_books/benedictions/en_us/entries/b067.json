@@ -1,0 +1,20 @@
+{
+  "name": "现实气压",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 67,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "现实气压",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()进入过高或过低的位置，导致移动和跳跃能力增加或减弱"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "轻松回响",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 34,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "轻松回响",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()武器随时都可以以满蓄力状态使用"
+    }
+  ]
+}

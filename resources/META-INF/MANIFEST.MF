@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+MixinConfigs: ring_of_the_hundred_benedictions.mixins.json
+Specification-Title: Ring of the Hundred Curses
+Specification-Vendor: KalebLangly
+Specification-Version: 1.0
+Implementation-Title: Ring of the Hundred Benedictions (AHB)
+Implementation-Version: 1.2
+Implementation-Vendor: M_JLB (original author: KalebLangly)
+Implementation-License: GPL-3.0-only
+Implementation-Timestamp: 2026-11-28T00:00:00+0800
+

@@ -1,0 +1,14 @@
+{
+  "name": "神明启示录",
+  "landing_text": "记载百种神祝与百种恶咒的启示典籍。$(br2)戴上神祝之戒者，接受百种神祝；戴上百咒之戒者，承受百种恶咒。",
+  "version": 1,
+  "creative_tab": "ring_of_the_hundred_benedictions:cursed_ring_tab",
+  "i18n": false,
+  "book_texture": "patchouli:textures/gui/book_gray.png",
+  "text_color": "5A4632",
+  "header_color": "7A5A1E",
+  "nameplate_color": "C9A227",
+  "progress_bar_color": "E8D9A0",
+  "show_progress": true,
+  "use_resource_pack": true
+}
