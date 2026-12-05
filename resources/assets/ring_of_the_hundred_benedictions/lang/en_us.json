@@ -759,5 +759,20 @@
   "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentLoopInterval": "The Ending Moment — The Ending Moment Loop Interval",
   "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentLoopInterval.@Tooltip": "The Ender Dragon's arrival plays the remix and, as a blessing, grants a permanent golden apple effect within the End Configures The Ending Moment Loop Interval.",
   "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentDarknessDuration": "The Ending Moment — The Ending Moment Darkness Duration",
-  "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentDarknessDuration.@Tooltip": "The Ender Dragon's arrival plays the remix and, as a blessing, grants a permanent golden apple effect within the End Configures The Ending Moment Darkness Duration."
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentDarknessDuration.@Tooltip": "The Ender Dragon's arrival plays the remix and, as a blessing, grants a permanent golden apple effect within the End Configures The Ending Moment Darkness Duration.",
+  "advancements.ring_of_the_hundred_benedictions.benedictions.taotie_might.title": "Might of Taotie",
+  "advancements.ring_of_the_hundred_benedictions.benedictions.taotie_might.description": "Trigger blessing: eating more kinds of food permanently grants max health, armor and attack damage",
+  "message.ring_of_the_hundred_benedictions.taotie": "Might of Taotie: your fullness turns into strength",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.enableTaotieMight": "Enable Might of Taotie",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.enableTaotieMight.@Tooltip": "Enable or disable the Might of Taotie blessing.",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieUniqueFoodsPerBonus": "Might of Taotie — Unique Foods Per Tier",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieUniqueFoodsPerBonus.@Tooltip": "How many different foods are needed for one tier Configures Unique Foods Per Tier.",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieHealthBonus": "Might of Taotie — Health Per Tier",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieHealthBonus.@Tooltip": "Max health gained per tier Configures Health Per Tier.",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieArmorBonus": "Might of Taotie — Armor Per Tier",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieArmorBonus.@Tooltip": "Armor gained per tier Configures Armor Per Tier.",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieAttackBonus": "Might of Taotie — Attack Damage Per Tier",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieAttackBonus.@Tooltip": "Attack damage gained per tier Configures Attack Damage Per Tier.",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks": "Might of Taotie — Max Tier",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks.@Tooltip": "Maximum tier of this blessing Configures Max Tier."
 }

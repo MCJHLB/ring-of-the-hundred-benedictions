@@ -58,7 +58,7 @@ public class CursedRing extends Item implements ICurioItem {
    }
 
    public boolean canUnequip(SlotContext slotContext, ItemStack stack) {
-      return slotContext.entity() instanceof Player player && player.m_150110_().f_35937_;
+      return slotContext.entity() instanceof Player player && player.m_7500_();
    }
 
    @NotNull

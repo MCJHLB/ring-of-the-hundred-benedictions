@@ -620,4 +620,16 @@ public class ModConfig implements ConfigData {
    public int endingMomentLoopInterval = 1200;
    @Tooltip
    public int endingMomentDarknessDuration = 80;
+   @Tooltip
+   public boolean enableTaotieMight = true;
+   @Tooltip
+   public int taotieUniqueFoodsPerBonus = 8;
+   @Tooltip
+   public double taotieHealthBonus = 2.0;
+   @Tooltip
+   public double taotieArmorBonus = 1.0;
+   @Tooltip
+   public double taotieAttackBonus = 1.0;
+   @Tooltip
+   public int taotieMaxStacks = 10;
 }

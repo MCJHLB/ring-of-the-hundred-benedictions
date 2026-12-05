@@ -1,0 +1,20 @@
+{
+  "name": "饕餮之力",
+  "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+  "category": "ring_of_the_hundred_benedictions:blessings",
+  "read_by_default": true,
+  "sortnum": 101,
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "饕餮之力",
+      "item": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
+      "scale": 1.0,
+      "text": "$(#C9A227)触发：$()佩戴神祝之戒并吃下不同种类的食物"
+    },
+    {
+      "type": "text",
+      "text": "$(#C9A227)神祝内容：$()每累计吃下若干种不同的食物，永久提升最大生命、护甲与攻击力；摘下戒指后加成暂时失效，重新戴上即恢复。"
+    }
+  ]
+}

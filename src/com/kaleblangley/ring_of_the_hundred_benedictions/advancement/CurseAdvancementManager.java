@@ -14,8 +14,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 
 public final class CurseAdvancementManager {
-   public static final String CRITERION = "curse_triggered";
-   private static final String ADVANCEMENT_PREFIX = "curses/";
+   public static final String CRITERION = "benediction_triggered";
+   private static final String ADVANCEMENT_PREFIX = "benedictions/";
    private static final Set<String> CURSE_IDS = Set.of(
       "fragile_life",
       "world_against",
@@ -116,7 +116,8 @@ public final class CurseAdvancementManager {
       "ice_rink",
       "terrible_cook",
       "deafening",
-      "ending_moment"
+      "ending_moment",
+      "taotie_might"
    );
 
    private CurseAdvancementManager() {
@@ -136,9 +137,9 @@ public final class CurseAdvancementManager {
 
    public static void award(ServerPlayer player, String curseId) {
       if (isKnownCurse(curseId)) {
-         Advancement advancement = player.f_8924_.m_129889_().m_136041_(new ResourceLocation("ring_of_the_hundred_benedictions", "curses/" + curseId));
+         Advancement advancement = player.f_8924_.m_129889_().m_136041_(new ResourceLocation("ring_of_the_hundred_benedictions", ADVANCEMENT_PREFIX + curseId));
          if (advancement != null) {
-            player.m_8960_().m_135988_(advancement, "curse_triggered");
+            player.m_8960_().m_135988_(advancement, CRITERION);
          }
       }
    }

@@ -759,5 +759,20 @@
   "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentLoopInterval": "结束时刻：结束时刻循环间隔",
   "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentLoopInterval.@Tooltip": "末影龙出现会播放越来越好remix并添加后处理效果 配置项：结束时刻循环间隔。",
   "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentDarknessDuration": "结束时刻：结束时刻黑暗持续时间",
-  "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentDarknessDuration.@Tooltip": "末影龙出现会播放越来越好remix并添加后处理效果 配置项：结束时刻黑暗持续时间。"
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.endingMomentDarknessDuration.@Tooltip": "末影龙出现会播放越来越好remix并添加后处理效果 配置项：结束时刻黑暗持续时间。",
+  "advancements.ring_of_the_hundred_benedictions.benedictions.taotie_might.title": "饕餮之力",
+  "advancements.ring_of_the_hundred_benedictions.benedictions.taotie_might.description": "触发神祝：吃下越多种类的食物，永久提升最大生命、护甲与攻击力",
+  "message.ring_of_the_hundred_benedictions.taotie": "饕餮之力：你感到饱食化作了力量",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.enableTaotieMight": "启用饕餮之力",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.enableTaotieMight.@Tooltip": "启用或禁用“饕餮之力”神祝。",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieUniqueFoodsPerBonus": "饕餮之力：每级所需不同食物数",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieUniqueFoodsPerBonus.@Tooltip": "吃下多少种不同的食物提升一级 配置项：每级所需不同食物数。",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieHealthBonus": "饕餮之力：每级最大生命加成",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieHealthBonus.@Tooltip": "每级提升的最大生命值 配置项：每级最大生命加成。",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieArmorBonus": "饕餮之力：每级护甲加成",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieArmorBonus.@Tooltip": "每级提升的护甲值 配置项：每级护甲加成。",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieAttackBonus": "饕餮之力：每级攻击力加成",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieAttackBonus.@Tooltip": "每级提升的攻击力 配置项：每级攻击力加成。",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks": "饕餮之力：最高等级",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks.@Tooltip": "该神祝最多叠加的等级 配置项：最高等级。"
 }

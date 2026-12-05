@@ -26,6 +26,7 @@ public class RingOfTheHundredBenedictions {
    public RingOfTheHundredBenedictions() {
       IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
       AutoConfig.register(ModConfig.class, Toml4jConfigSerializer::new);
+      DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientConfigScreen::register);
       ModNetwork.register();
       ModBlock.BLOCKS.register(modEventBus);
       ModEffect.MOB_EFFECTS.register(modEventBus);
