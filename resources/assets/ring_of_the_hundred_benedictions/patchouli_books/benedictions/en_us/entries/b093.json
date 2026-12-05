@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()带有伴生附魔"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/weak_magic_constitution"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/weak_magic_constitution",
+  "secret": true
 }

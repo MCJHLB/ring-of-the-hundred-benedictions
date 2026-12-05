@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()增加饱食度上限"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/hollow_stomach"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/hollow_stomach",
+  "secret": true
 }

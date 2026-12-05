@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()你通过牛奶只能解除负面效果"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/lactose_intolerance"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/lactose_intolerance",
+  "secret": true
 }

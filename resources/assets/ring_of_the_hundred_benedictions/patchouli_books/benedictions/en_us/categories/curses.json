@@ -2,5 +2,6 @@
   "name": "恶咒",
   "description": "百咒之戒附带的一百个诅咒。",
   "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
-  "sortnum": 2
+  "sortnum": 2,
+  "flag": "ahb_chapter_curses"
 }

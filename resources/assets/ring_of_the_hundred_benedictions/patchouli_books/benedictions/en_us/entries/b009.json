@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()每一次受伤额外增加最大生命值部分百分比的临时血量"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/blood_and_flesh"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/blood_and_flesh",
+  "secret": true
 }

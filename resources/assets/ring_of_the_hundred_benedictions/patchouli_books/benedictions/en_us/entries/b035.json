@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()增加食物获得的饱食度"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/greedy_eating"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/greedy_eating",
+  "secret": true
 }

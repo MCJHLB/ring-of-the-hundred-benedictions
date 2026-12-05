@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()减少地对生物的移动速度"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/soul_suppression"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/soul_suppression",
+  "secret": true
 }

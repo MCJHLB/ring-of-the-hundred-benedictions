@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()敌人攻击你时会不断消耗敌人血量"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/weak_wall"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/weak_wall",
+  "secret": true
 }

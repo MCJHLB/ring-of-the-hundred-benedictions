@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()攻击，制作物品概率翻倍"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/focus_disturbance"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/focus_disturbance",
+  "secret": true
 }

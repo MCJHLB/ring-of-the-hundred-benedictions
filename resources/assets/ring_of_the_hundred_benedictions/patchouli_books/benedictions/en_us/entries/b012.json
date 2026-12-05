@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()玩家造成的掉落物计算会多次判定，取最好的结果"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/benediction_of_misfortune"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/benediction_of_misfortune",
+  "secret": true
 }

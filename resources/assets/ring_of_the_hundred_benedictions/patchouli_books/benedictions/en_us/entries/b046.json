@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()怪物不能攻击未攻击自己的玩家"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/justified_combat"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/justified_combat",
+  "secret": true
 }

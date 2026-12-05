@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()手能撸一切方块"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/weaponless"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/weaponless",
+  "secret": true
 }

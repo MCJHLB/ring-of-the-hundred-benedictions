@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()使用盾牌抵挡伤害的时候概率会反伤"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/muscle_weakness"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/muscle_weakness",
+  "secret": true
 }

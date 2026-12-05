@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()固定生命值翻倍"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/fragile_life"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/fragile_life",
+  "secret": true
 }

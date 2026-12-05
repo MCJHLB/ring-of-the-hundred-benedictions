@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()可在任何地点睡觉"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/sleepless_nights"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/sleepless_nights",
+  "secret": true
 }

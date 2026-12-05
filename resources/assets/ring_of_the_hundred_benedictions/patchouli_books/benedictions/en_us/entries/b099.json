@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()非敌对生物对你有亲近性"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/lonely_master"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/lonely_master",
+  "secret": true
 }

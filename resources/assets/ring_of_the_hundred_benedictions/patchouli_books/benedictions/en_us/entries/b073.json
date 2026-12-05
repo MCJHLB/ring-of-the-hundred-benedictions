@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()末影之眼碎裂时会将玩家传送到最近的末地传送门旁"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/shattered_eye"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/shattered_eye",
+  "secret": true
 }

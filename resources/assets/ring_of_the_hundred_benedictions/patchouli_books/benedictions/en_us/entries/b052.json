@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()生命值降低时同时导致攻击力升高"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/loss_of_synchronicity"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/loss_of_synchronicity",
+  "secret": true
 }

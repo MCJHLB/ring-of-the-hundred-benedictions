@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()每次打boss死了后玩家不仅回满血还会变得更强"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/reborn_wrath"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/reborn_wrath",
+  "secret": true
 }

@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()腐肉在背包中存放时间过长会变质成的任意食物"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/rotting_hunger"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/rotting_hunger",
+  "secret": true
 }

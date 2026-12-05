@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()除怪物外均可自然回血"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/slow_recovery"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/slow_recovery",
+  "secret": true
 }

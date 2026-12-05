@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()玩家的无敌帧翻倍"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/hypocrisy_body"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/hypocrisy_body",
+  "secret": true
 }

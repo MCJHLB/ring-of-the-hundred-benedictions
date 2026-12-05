@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()某一食物食用过多会增加饥饿值上限"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/balanced_diet"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/balanced_diet",
+  "secret": true
 }

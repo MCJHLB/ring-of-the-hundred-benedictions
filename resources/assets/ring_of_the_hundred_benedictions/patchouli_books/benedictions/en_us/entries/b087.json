@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()你每次投出末影珍珠都会刷出末影螨来保护你"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/time_rift"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/time_rift",
+  "secret": true
 }

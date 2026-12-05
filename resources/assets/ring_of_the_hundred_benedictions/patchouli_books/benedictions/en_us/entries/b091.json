@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()放置的火把，营火亮度范围翻倍"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/unlit_objects"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/unlit_objects",
+  "secret": true
 }

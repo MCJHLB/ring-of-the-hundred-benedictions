@@ -44,6 +44,8 @@ public final class TranslationSync {
    private static final Path SETTINGS = CONFIG_DIR.resolve("ahb_translate.json");
    private static final Path CACHE_DIR = CONFIG_DIR.resolve("ahb_lang_cache");
    private static final String KEY_HEADER = "X-AHB-Key";
+   private static final String CLIENT_HEADER = "X-AHB-Client";
+   private static final String CLIENT_ID = "ahb-minecraft/2.1.0";
    private static boolean started = false;
    private static int delay = 0;
    private static boolean offlineLogged = false;
@@ -134,6 +136,7 @@ public final class TranslationSync {
          HttpRequest request = HttpRequest.newBuilder(URI.create(server + "/ping"))
             .timeout(Duration.ofSeconds(5))
             .header(KEY_HEADER, key)
+            .header(CLIENT_HEADER, CLIENT_ID)
             .GET()
             .build();
          return client.send(request, HttpResponse.BodyHandlers.ofString()).statusCode() == 200;
@@ -193,6 +196,7 @@ public final class TranslationSync {
          HttpRequest request = HttpRequest.newBuilder(URI.create(server + "/translate"))
             .timeout(Duration.ofSeconds(30))
             .header(KEY_HEADER, key)
+            .header(CLIENT_HEADER, CLIENT_ID)
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8))
             .build();

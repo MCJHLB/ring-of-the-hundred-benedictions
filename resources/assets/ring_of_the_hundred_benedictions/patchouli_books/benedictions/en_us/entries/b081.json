@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()判定无法重生时会回退到死亡前并恢复满状态"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/social_paradox"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/social_paradox",
+  "secret": true
 }

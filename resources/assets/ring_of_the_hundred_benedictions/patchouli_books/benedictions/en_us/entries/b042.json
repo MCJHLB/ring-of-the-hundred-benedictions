@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()经过植物概率获得其馈赠"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/hostile_flora"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/hostile_flora",
+  "secret": true
 }

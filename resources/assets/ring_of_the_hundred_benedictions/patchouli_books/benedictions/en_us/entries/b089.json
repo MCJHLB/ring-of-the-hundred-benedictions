@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()猪灵有概率会取走黄金但在以物易物后将黄金返还"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/unfair_trader"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/unfair_trader",
+  "secret": true
 }

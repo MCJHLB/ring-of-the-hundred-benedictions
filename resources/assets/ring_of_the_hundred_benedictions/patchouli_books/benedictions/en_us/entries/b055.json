@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()潜行到边缘后不慎坠落将会下落3格后被传送回原位"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/misstep_peril"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/misstep_peril",
+  "secret": true
 }

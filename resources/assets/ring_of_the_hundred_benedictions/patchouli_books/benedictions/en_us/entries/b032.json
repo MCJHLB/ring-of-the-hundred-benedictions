@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()武器耐久越低伤害越高"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/fresh_weapon"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/fresh_weapon",
+  "secret": true
 }

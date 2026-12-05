@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()在寒冷群系，所有方块上施加冰块效果"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/slippery_adventure"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/slippery_adventure",
+  "secret": true
 }

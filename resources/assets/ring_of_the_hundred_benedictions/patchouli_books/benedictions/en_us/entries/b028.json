@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()吃东西速度翻倍"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/food_coma"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/food_coma",
+  "secret": true
 }

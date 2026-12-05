@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()饱食度低于或高于一定值都会获得buff"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/feast_or_famine"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/feast_or_famine",
+  "secret": true
 }

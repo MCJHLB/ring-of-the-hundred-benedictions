@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()玩家在掠夺者营地与村庄打开战利品箱时会使掠夺者和村民远离"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/incompetent_thief"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/incompetent_thief",
+  "secret": true
 }

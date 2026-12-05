@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()没有地方会造成缺氧"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/lack_of_oxygen"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/lack_of_oxygen",
+  "secret": true
 }

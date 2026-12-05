@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()如果被一种生物打死了复活之后再遇见这种生物会有buff"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/ptsd"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/ptsd",
+  "secret": true
 }

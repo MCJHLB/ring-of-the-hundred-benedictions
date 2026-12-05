@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()击杀蠹虫有概率掉落任意战利品"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/worm_hoard"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/worm_hoard",
+  "secret": true
 }

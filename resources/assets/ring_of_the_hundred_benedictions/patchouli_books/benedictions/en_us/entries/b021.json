@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()下界能放水"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/end_water_ban"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/end_water_ban",
+  "secret": true
 }

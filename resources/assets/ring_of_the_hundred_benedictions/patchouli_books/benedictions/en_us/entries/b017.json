@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()穿戴装备的耐久值越低，提供的护甲值越高"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/dilapidated_warrior"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/dilapidated_warrior",
+  "secret": true
 }

@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()跑步增加氧气上限"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/oxygen_deprivation"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/oxygen_deprivation",
+  "secret": true
 }

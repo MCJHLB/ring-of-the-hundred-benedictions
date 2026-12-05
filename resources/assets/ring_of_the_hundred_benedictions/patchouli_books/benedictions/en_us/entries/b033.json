@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()附有忠诚的三叉戟有一定概率会在返回时徘徊一次"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/friend_or_foe"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/friend_or_foe",
+  "secret": true
 }

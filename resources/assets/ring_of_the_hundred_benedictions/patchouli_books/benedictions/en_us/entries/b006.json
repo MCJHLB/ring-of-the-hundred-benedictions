@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()作物的掉落概率改为掉落在持有下界合金锄时掉落翻倍"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/barren_harvest"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/barren_harvest",
+  "secret": true
 }

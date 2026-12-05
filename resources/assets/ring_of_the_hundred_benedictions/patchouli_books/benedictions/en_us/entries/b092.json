@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()下水增速"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/water_shackles"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/water_shackles",
+  "secret": true
 }

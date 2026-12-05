@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()你获得的瞬间恢复效果会翻倍生效"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/regeneration_ban"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/regeneration_ban",
+  "secret": true
 }

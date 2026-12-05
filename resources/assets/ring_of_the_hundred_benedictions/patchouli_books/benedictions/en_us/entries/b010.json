@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()重生锚每次充能填充数量总为4"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/cafeteria_lady"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/cafeteria_lady",
+  "secret": true
 }

@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()生肉有buff"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/weak_stomach"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/weak_stomach",
+  "secret": true
 }

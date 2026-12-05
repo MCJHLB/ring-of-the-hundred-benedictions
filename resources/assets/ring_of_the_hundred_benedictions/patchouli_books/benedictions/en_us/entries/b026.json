@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()以部分的生命值，饥饿值重生"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/flesh_collapse"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/flesh_collapse",
+  "secret": true
 }

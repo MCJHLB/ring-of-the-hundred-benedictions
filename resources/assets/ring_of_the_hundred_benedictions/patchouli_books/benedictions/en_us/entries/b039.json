@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()装备重量提升移速"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/heavy_shackles"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/heavy_shackles",
+  "secret": true
 }

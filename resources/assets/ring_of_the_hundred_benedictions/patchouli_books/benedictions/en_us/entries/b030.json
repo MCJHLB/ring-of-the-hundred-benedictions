@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()摔落伤害100%被消除"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/fragile_body"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/fragile_body",
+  "secret": true
 }

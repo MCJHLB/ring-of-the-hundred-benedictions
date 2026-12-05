@@ -17,5 +17,6 @@
       "text": "$(#C9A227)神祝内容：$()可以空手右键驯服生物"
     }
   ],
-  "advancement": "ring_of_the_hundred_benedictions:benedictions/lonely_master"
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/lonely_master",
+  "secret": true
 }
