@@ -1,7 +1,7 @@
 {
   "name": "愈战愈勇",
   "icon": "ring_of_the_hundred_benedictions:ring_of_the_hundred_benedictions",
-  "category": "ring_of_the_hundred_benedictions:blessings",
+  "category": "ring_of_the_hundred_benedictions:patchouli_books/benedictions/en_us/categories/blessings.json",
   "read_by_default": true,
   "sortnum": 68,
   "pages": [

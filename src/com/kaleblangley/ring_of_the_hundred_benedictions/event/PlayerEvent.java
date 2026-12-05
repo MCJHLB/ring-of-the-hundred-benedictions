@@ -207,6 +207,32 @@ public class PlayerEvent {
       }
    }
 
+
+   @SubscribeEvent
+   public static void onBackpackLimitTick(PlayerTickEvent event) {
+      if (event.phase != Phase.END) {
+         return;
+      }
+
+      Player player = event.player;
+      if (player == null || player.m_9236_() == null) {
+         return;
+      }
+
+      if (player.f_19797_ % 10 != 0) {
+         return;
+      }
+
+      boolean active = RingUtil.configAndRing(player, ModConfigManager.getConfig().enableBackpackLimit);
+      int limit = active ? Math.max(64, Math.min(1024, ModConfigManager.getConfig().maxStackSize)) : 0;
+
+      for (ItemStack stack : player.m_150109_().f_35974_) {
+         if (!stack.m_41619_()) {
+            RingUtil.setCurseMaxSizeCapability(stack, limit);
+         }
+      }
+   }
+
    @SubscribeEvent
    public static void stackItem(ItemStackedOnOtherEvent event) {
       ItemStack carryItem = event.getCarriedItem();

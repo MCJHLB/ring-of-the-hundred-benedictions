@@ -677,8 +677,11 @@ public class EntityEvent {
       }
 
       LivingEntity attacker = findDamageAttacker(event.getSource());
-      if (attacker != null && attacker != player && attacker instanceof net.minecraft.world.entity.Mob) {
+      if (attacker != null && attacker != player && attacker instanceof net.minecraft.world.entity.Mob
+         && !hasJustifiedAttacker(player, attacker)) {
+         // only mobs the player never struck first are blocked
          event.setAmount(0.0F);
+         event.setCanceled(true);
          CurseAdvancementManager.trigger(player, "justified_combat");
       }
    }
@@ -739,6 +742,28 @@ public class EntityEvent {
             return;
          }
       }
+   }
+
+   @SubscribeEvent
+   public static void onJustifiedCombatTarget(net.minecraftforge.event.entity.living.LivingChangeTargetEvent event) {
+      if (!(event.getNewTarget() instanceof Player player)) {
+         return;
+      }
+
+      if (!(event.getEntity() instanceof net.minecraft.world.entity.Mob mob)) {
+         return;
+      }
+
+      if (!RingUtil.configAndRing(player, ModConfigManager.getConfig().enableJustifiedCombat)) {
+         return;
+      }
+
+      if (hasJustifiedAttacker(player, mob)) {
+         return;
+      }
+
+      event.setNewTarget(null);
+      CurseAdvancementManager.trigger(player, "justified_combat");
    }
 
    private static LivingEntity findDamageAttacker(DamageSource source) {

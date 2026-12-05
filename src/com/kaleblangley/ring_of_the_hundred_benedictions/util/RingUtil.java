@@ -97,7 +97,7 @@ public class RingUtil {
 
    public static void backpackLimitSizeModify(LivingEntity livingEntity, ItemStack itemStack) {
       if (configAndRing(livingEntity, ModConfigManager.getConfig().enableBackpackLimit)) {
-         setCurseMaxSizeCapability(itemStack, Integer.MAX_VALUE);
+         setCurseMaxSizeCapability(itemStack, Math.max(64, Math.min(1024, ModConfigManager.getConfig().maxStackSize)));
       } else {
          setCurseMaxSizeCapability(itemStack, 0);
       }

@@ -45,9 +45,9 @@ public final class MirageTemplateData {
 
    private long calculateHash() {
       long value = -3750763034362895579L;
-      value = mix(value, (long)(Object)this.sizeX);
-      value = mix(value, (long)(Object)this.sizeY);
-      value = mix(value, (long)(Object)this.sizeZ);
+      value = mix(value, (long)this.sizeX);
+      value = mix(value, (long)this.sizeY);
+      value = mix(value, (long)this.sizeZ);
 
       for (int stateId : this.palette) {
          value = mix(value, (long)stateId);

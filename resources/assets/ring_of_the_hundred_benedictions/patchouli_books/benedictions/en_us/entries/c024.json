@@ -1,7 +1,7 @@
 {
   "name": "被刺高手",
   "icon": "ring_of_the_hundred_curses:ring_of_the_hundred_curses",
-  "category": "ring_of_the_hundred_benedictions:curses",
+  "category": "ring_of_the_hundred_benedictions:patchouli_books/benedictions/en_us/categories/curses.json",
   "read_by_default": true,
   "sortnum": 24,
   "pages": [

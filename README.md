@@ -48,3 +48,11 @@ Minecraft Forge 1.20.1 mod — a derivative of **Ring of the Hundred Curses** (o
 ## License
 
 The full license text is in [`LICENSE`](./LICENSE).
+
+## Runtime notes (2.1.3)
+
+- 神明启示录：202 个 entry 的 category 改为资源包真实 id（
+ing_of_the_hundred_benedictions:patchouli_books/benedictions/en_us/categories/<name>.json），整本书不再因无效 category 回退为空内容，佩戴戒指的章节门控随之生效。
+- Mirage：修复 MirageTemplateData.calculateHash 中 (long)(Object)this.sizeX 的错误强转（ClassCastException: Integer cannot be cast to Long），老存档进入不再崩服。
+- 堆叠：不再向能力写入 Integer.MAX_VALUE，上限读 maxStackSize（默认 512，限制 64~1024）；每 10 tick 扫描背包刷新，拾取/合并/快捷移动一致生效，不可堆叠物品不受影响。
+- 礼仪之邦：玩家未先攻击的怪物不再锁定玩家为目标，其伤害归零并触发进度；玩家先手过的怪物照常造成伤害。
