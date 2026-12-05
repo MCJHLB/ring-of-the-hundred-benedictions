@@ -7,6 +7,7 @@ import com.kaleblangley.ring_of_the_hundred_benedictions.RingOfTheHundredBenedic
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -32,10 +33,9 @@ import net.minecraftforge.forgespi.language.IModFileInfo;
 
 /**
  * 联网语言补全：
- * 1. 启动进入世界后检测是否联网（访问本模组专用翻译服务）；
- * 2. 联网则把「当前游戏语言缺失的模组语言条目」提交给专用服务翻译，并把结果注入当前语言；
- * 3. 未联网 / 未配置服务地址时完全退回原效果，不做任何改动。
- * 服务端只接受带 X-AHB-Key 头的请求，普通浏览器访问会被拒绝。
+ * 1. 优先连本模组专属服务器（Cloudflare Worker），其它地区玩家走这条；
+ * 2. 专属服务器连不上（中国大陆常见）时自动回退公共翻译平台，中国大陆玩家走这条；
+ * 3. 两条都不通就完全按原效果运行，不报错、不改动任何语言。
  */
 @EventBusSubscriber(modid = "ring_of_the_hundred_benedictions", value = Dist.CLIENT, bus = Bus.FORGE)
 public final class TranslationSync {
@@ -45,7 +45,10 @@ public final class TranslationSync {
    private static final Path CACHE_DIR = CONFIG_DIR.resolve("ahb_lang_cache");
    private static final String KEY_HEADER = "X-AHB-Key";
    private static final String CLIENT_HEADER = "X-AHB-Client";
-   private static final String CLIENT_ID = "ahb-minecraft/2.1.0";
+   private static final String CLIENT_ID = "ahb-minecraft/2.1.1";
+   private static final String DEFAULT_SERVER = "https://ahb-lang.mcjhlb-ahb.workers.dev";
+   private static final String DEFAULT_KEY = "8bc54c44a080b952f2500b6b07c45139";
+   private static final String PUBLIC_API = "https://api.mymemory.translated.net/get";
    private static boolean started = false;
    private static int delay = 0;
    private static boolean offlineLogged = false;
@@ -74,44 +77,43 @@ public final class TranslationSync {
    private static void runOnce() {
       try {
          JsonObject settings = loadSettings();
-         String server = settings.has("server") ? settings.get("server").getAsString() : "";
-         String key = settings.has("key") ? settings.get("key").getAsString() : "";
-         if (server.isBlank()) {
-            return;
-         }
+         String server = settings.has("server") ? settings.get("server").getAsString() : DEFAULT_SERVER;
+         String key = settings.has("key") ? settings.get("key").getAsString() : DEFAULT_KEY;
+         boolean publicFallback = !settings.has("publicFallback") || settings.get("publicFallback").getAsBoolean();
          Minecraft mc = Minecraft.m_91087_();
          String lang = mc.f_91066_.f_92123_;
          if (lang == null || lang.equals("en_us")) {
             return;
          }
          HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
-         if (!online(client, server, key)) {
-            if (!offlineLogged) {
-               offlineLogged = true;
-               RingOfTheHundredBenedictions.LOGGER.info("[AHB] 未连接翻译服务，语言保持原效果");
-            }
-            return;
-         }
          Map<String, String> missing = collectMissing(lang);
          if (missing.isEmpty()) {
             return;
          }
-         Map<String, String> translated = new HashMap<>();
-         List<Map.Entry<String, String>> all = new ArrayList<>(missing.entrySet());
-         for (int from = 0; from < all.size(); from += 200) {
-            int to = Math.min(from + 200, all.size());
-            Map<String, String> chunk = new LinkedHashMap<>();
-            for (Map.Entry<String, String> entry : all.subList(from, to)) {
-               chunk.put(entry.getKey(), entry.getValue());
+         Map<String, String> translated = new LinkedHashMap<>();
+         if (server != null && !server.isBlank() && online(client, server, key)) {
+            List<Map.Entry<String, String>> all = new ArrayList<>(missing.entrySet());
+            for (int from = 0; from < all.size(); from += 200) {
+               int to = Math.min(from + 200, all.size());
+               Map<String, String> chunk = new LinkedHashMap<>();
+               for (Map.Entry<String, String> entry : all.subList(from, to)) {
+                  chunk.put(entry.getKey(), entry.getValue());
+               }
+               translated.putAll(requestDedicated(client, server, key, lang, chunk));
             }
-            translated.putAll(requestTranslate(client, server, key, lang, chunk));
+            RingOfTheHundredBenedictions.LOGGER.info("[AHB] 经由模组专属服务器补全 {} 条语言条目", translated.size());
+         } else if (publicFallback) {
+            translated.putAll(requestPublic(client, lang, missing));
+            RingOfTheHundredBenedictions.LOGGER.info("[AHB] 专属服务器不可达，改用公共翻译平台补全 {} 条", translated.size());
+         } else if (!offlineLogged) {
+            offlineLogged = true;
+            RingOfTheHundredBenedictions.LOGGER.info("[AHB] 翻译服务不可达且未开启公共回退，语言保持原效果");
          }
          if (translated.isEmpty()) {
             return;
          }
          saveCache(lang, translated);
          inject(lang, translated);
-         RingOfTheHundredBenedictions.LOGGER.info("[AHB] 已联网补全 {} 条 {} 语言条目", translated.size(), lang);
       } catch (Throwable throwable) {
          RingOfTheHundredBenedictions.LOGGER.warn("[AHB] 语言补全失败：{}", throwable.toString());
       }
@@ -121,9 +123,13 @@ public final class TranslationSync {
       try {
          if (Files.notExists(SETTINGS)) {
             Files.createDirectories(CONFIG_DIR);
-            String tpl = "{\n  \"server\": \"\",\n  \"key\": \"\",\n  \"注释\": \"填入专用翻译服务地址与授权码；留空则不启用联网翻译\"\n}\n";
-            Files.writeString(SETTINGS, tpl, StandardCharsets.UTF_8);
-            return new JsonObject();
+            JsonObject tpl = new JsonObject();
+            tpl.addProperty("server", DEFAULT_SERVER);
+            tpl.addProperty("key", DEFAULT_KEY);
+            tpl.addProperty("publicFallback", true);
+            tpl.addProperty("注释", "server/key 为模组专属翻译服务；publicFallback=true 时专属服务不可达会自动改用公共翻译平台");
+            Files.writeString(SETTINGS, GSON.toJson(tpl), StandardCharsets.UTF_8);
+            return tpl;
          }
          return GSON.fromJson(Files.readString(SETTINGS, StandardCharsets.UTF_8), JsonObject.class);
       } catch (Exception e) {
@@ -145,7 +151,6 @@ public final class TranslationSync {
       }
    }
 
-   /** 收集所有模组中当前语言缺失、但有英文原文的条目 */
    private static Map<String, String> collectMissing(String lang) {
       Map<String, String> result = new LinkedHashMap<>();
       for (IModFileInfo info : ModList.get().getModFiles()) {
@@ -186,7 +191,7 @@ public final class TranslationSync {
       return result;
    }
 
-   private static Map<String, String> requestTranslate(
+   private static Map<String, String> requestDedicated(
       HttpClient client, String server, String key, String lang, Map<String, String> chunk
    ) {
       try {
@@ -215,6 +220,43 @@ public final class TranslationSync {
       }
    }
 
+   /** 公共翻译平台（MyMemory）：国内可直连，单条请求，最多 60 条，失败即跳过 */
+   private static Map<String, String> requestPublic(HttpClient client, String lang, Map<String, String> missing) {
+      Map<String, String> out = new LinkedHashMap<>();
+      String pair = "en|" + ("zh_cn".equals(lang) ? "zh-CN" : lang.replace('_', '-'));
+      int count = 0;
+      for (Map.Entry<String, String> entry : missing.entrySet()) {
+         if (count >= 60) {
+            break;
+         }
+         count++;
+         try {
+            String url = PUBLIC_API + "?q=" + URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8)
+               + "&langpair=" + URLEncoder.encode(pair, StandardCharsets.UTF_8);
+            HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+               .timeout(Duration.ofSeconds(12))
+               .header("User-Agent", CLIENT_ID)
+               .GET()
+               .build();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            if (response.statusCode() != 200) {
+               continue;
+            }
+            JsonObject parsed = GSON.fromJson(response.body(), JsonObject.class);
+            if (parsed == null || !parsed.has("responseData")) {
+               continue;
+            }
+            JsonObject data = parsed.getAsJsonObject("responseData");
+            String text = data.has("translatedText") ? data.get("translatedText").getAsString() : null;
+            if (text != null && !text.isBlank() && !text.startsWith("MYMEMORY") && !text.startsWith("PLEASE")) {
+               out.put(entry.getKey(), text);
+            }
+         } catch (Exception ignored) {
+         }
+      }
+      return out;
+   }
+
    private static void saveCache(String lang, Map<String, String> translated) {
       try {
          Files.createDirectories(CACHE_DIR);
@@ -232,7 +274,6 @@ public final class TranslationSync {
       }
    }
 
-   /** 把键 modid|key 拆回各自命名空间并写入当前语言表 */
    @SuppressWarnings("unchecked")
    private static void inject(String lang, Map<String, String> translated) {
       Map<String, String> flat = new HashMap<>();

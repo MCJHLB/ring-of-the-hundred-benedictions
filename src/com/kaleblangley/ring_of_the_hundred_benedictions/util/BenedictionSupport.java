@@ -44,14 +44,29 @@ public final class BenedictionSupport {
       return slotContext != null && RING_SLOT.equals(slotContext.identifier());
    }
 
+   /** 成就对象缓存：避免每 tick 都构造 ResourceLocation 并查注册表（省内存也省 CPU） */
+   private static final java.util.Map<String, Advancement> ADVANCEMENT_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
+   private static Advancement advancement(ServerPlayer player, String id) {
+      Advancement cached = ADVANCEMENT_CACHE.get(id);
+      if (cached != null) {
+         return cached;
+      }
+      Advancement found = player.f_8924_.m_129889_().m_136041_(
+         new ResourceLocation("ring_of_the_hundred_benedictions", "benedictions/" + id)
+      );
+      if (found != null) {
+         ADVANCEMENT_CACHE.put(id, found);
+      }
+      return found;
+   }
+
    /** 该神祝是否已触发（成就已完成） */
    public static boolean isUnlocked(LivingEntity entity, String id) {
       if (!(entity instanceof ServerPlayer player)) {
          return false;
       }
-      Advancement advancement = player.f_8924_.m_129889_().m_136041_(
-         new ResourceLocation("ring_of_the_hundred_benedictions", "benedictions/" + id)
-      );
+      Advancement advancement = advancement(player, id);
       return advancement != null && player.m_8960_().m_135996_(advancement).m_8193_();
    }
 
@@ -60,13 +75,16 @@ public final class BenedictionSupport {
       if (!(entity instanceof ServerPlayer player)) {
          return false;
       }
-      Advancement advancement = player.f_8924_.m_129889_().m_136041_(
-         new ResourceLocation("ring_of_the_hundred_benedictions", "benedictions/" + id)
-      );
+      Advancement advancement = advancement(player, id);
       if (advancement == null) {
          return true;
       }
       return player.m_8960_().m_135996_(advancement).m_8193_();
+   }
+
+   /** 服务器重载（/reload、换存档）时清空缓存，避免拿到失效对象 */
+   public static void clearCaches() {
+      ADVANCEMENT_CACHE.clear();
    }
 
    /** 回收本模组授予的药水效果，避免摘下戒指后残留 */
