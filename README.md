@@ -30,13 +30,14 @@ Minecraft Forge 1.20.1 mod — a derivative of **Ring of the Hundred Curses** (o
 - **中国大陆玩家由公共平台翻译。** `workers.dev` 在中国大陆无法直连，客户端探测专属服务器失败后自动回退到公共翻译平台，仍然可以拿到缺失语言条目的译文。
 - **其它地区玩家通过本模组专属服务器翻译。** 客户端 `GET {server}/ping`（带 `X-AHB-Key`、`X-AHB-Client`）返回 200 即走专属通道，按 200 条一批 `POST /translate` 取回译文。
 
-两条通道都不可用时，游戏语言完全保持原状，不会报错、不会卡顿；结果缓存在 `config/ahb_lang_cache/<lang>.json`。配置见 `config/ahb_translate.json`（`server`、`key`、`publicFallback`），`publicFallback=false` 可关闭公共平台回退。专属服务端源码在 `tools/lang-server/`（Cloudflare Worker `worker.js` 与 Python 标准库版 `ahb_lang_server.py`）。
+两条通道都不可用时，游戏语言完全保持原状，不会报错、不会卡顿；结果缓存在 `config/ahb_lang_cache/<lang>.json`，下次启动先读缓存、命中即不再联网。配置见 `config/ahb_translate.json`（`server`、`key`、`publicFallback`、`publicMaxPerLaunch`），`publicFallback=false` 可关闭公共平台回退，`publicMaxPerLaunch` 控制每次启动最多请求多少条（默认 240）。公共平台一侧做了稳定性处理：请求间隔 120ms、429/5xx 退避重试一次、连续 3 次失败即停止、当日配额用尽后打标不再请求。专属服务端源码在 `tools/lang-server/`（Cloudflare Worker `worker.js` 与 Python 标准库版 `ahb_lang_server.py`）。
 
-## Runtime notes (2.1.1)
+## Runtime notes (2.1.2)
 
 - 成就门控结果做并发缓存，避免每 tick 查注册表。
 - 敌对生物减速扫描降频为每秒一次；星光粒子对象静态复用并降低授予频率。
 - jar 内 JSON 全部压缩为无缩进格式，图标降为 256×256 调色板 PNG。
+- 2.1.2：公共翻译平台通道加固（本地缓存优先、限量、退避、配额打标），中文本地缓存命中时完全不联网。
 
 ## Attribution
 
