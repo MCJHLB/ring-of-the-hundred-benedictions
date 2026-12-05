@@ -39,6 +39,13 @@ Minecraft Forge 1.20.1 mod — a derivative of **Ring of the Hundred Curses** (o
 - jar 内 JSON 全部压缩为无缩进格式，图标降为 256×256 调色板 PNG。
 - 2.1.2：公共翻译平台通道加固（本地缓存优先、限量、退避、配额打标），中文本地缓存命中时完全不联网。
 
+## Runtime notes (2.1.3)
+
+- 神明启示录：202 个 entry 的 `category` 改为资源包真实 id（`ring_of_the_hundred_benedictions:patchouli_books/benedictions/en_us/categories/<name>.json`），整本书不再因无效 category 回退为空内容，佩戴戒指的章节门控随之生效。
+- Mirage：修复 `MirageTemplateData.calculateHash` 中 `(long)(Object)this.sizeX` 的错误强转（`ClassCastException: Integer cannot be cast to Long`），老存档进入不再崩服；`tick` 全程 try/catch，异常只写日志。
+- 堆叠：不再向能力写入 `Integer.MAX_VALUE`，上限读 `maxStackSize`（默认 512，限制 64~1024）；每 10 tick 扫描背包刷新，拾取/合并/快捷移动一致生效，不可堆叠物品不受影响。`ItemStack.getMaxStackSize` 的 mixin 只读能力值并 clamp，不访问配置类，避免区块反序列化时的类初始化死锁。
+- 礼仪之邦：玩家未先攻击的怪物不再锁定玩家为目标，其伤害归零并触发进度；玩家先手过的怪物照常造成伤害。
+
 ## Attribution
 
 - Original work: *Ring of the Hundred Curses* © KalebLangly, licensed under GPL-3.0.
@@ -49,15 +56,3 @@ Minecraft Forge 1.20.1 mod — a derivative of **Ring of the Hundred Curses** (o
 
 The full license text is in [`LICENSE`](./LICENSE).
 
-## Runtime notes (2.1.3)
-
-- 神明启示录：202 个 entry 的 category 改为资源包真实 id（
-ing_of_the_hundred_benedictions:patchouli_books/benedictions/en_us/categories/<name>.json），整本书不再因无效 category 回退为空内容，佩戴戒指的章节门控随之生效。
-- Mirage：修复 MirageTemplateData.calculateHash 中 (long)(Object)this.sizeX 的错误强转（ClassCastException: Integer cannot be cast to Long），老存档进入不再崩服。
-- 堆叠：不再向能力写入 Integer.MAX_VALUE，上限读 maxStackSize（默认 512，限制 64~1024）；每 10 tick 扫描背包刷新，拾取/合并/快捷移动一致生效，不可堆叠物品不受影响。
-- 礼仪之邦：玩家未先攻击的怪物不再锁定玩家为目标，其伤害归零并触发进度；玩家先手过的怪物照常造成伤害。
-
-## Runtime notes (2.1.4)
-
-- 撤回 2.1.3 在 ItemStack.getMaxStackSize 里读取 ModConfigManager 的写法：该方法会在区块反序列化路径上被调用，触发 Cloth Config 类初始化死锁，表现为世界加载卡在 0%。现在只读能力值并 clamp 到 1~1024。
-- 海市蜃楼 tick 全程 try/catch 并写日志，异常被隔离，不会中断服务器。
