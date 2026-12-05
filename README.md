@@ -56,3 +56,8 @@ ing_of_the_hundred_benedictions:patchouli_books/benedictions/en_us/categories/<n
 - Mirage：修复 MirageTemplateData.calculateHash 中 (long)(Object)this.sizeX 的错误强转（ClassCastException: Integer cannot be cast to Long），老存档进入不再崩服。
 - 堆叠：不再向能力写入 Integer.MAX_VALUE，上限读 maxStackSize（默认 512，限制 64~1024）；每 10 tick 扫描背包刷新，拾取/合并/快捷移动一致生效，不可堆叠物品不受影响。
 - 礼仪之邦：玩家未先攻击的怪物不再锁定玩家为目标，其伤害归零并触发进度；玩家先手过的怪物照常造成伤害。
+
+## Runtime notes (2.1.4)
+
+- 撤回 2.1.3 在 ItemStack.getMaxStackSize 里读取 ModConfigManager 的写法：该方法会在区块反序列化路径上被调用，触发 Cloth Config 类初始化死锁，表现为世界加载卡在 0%。现在只读能力值并 clamp 到 1~1024。
+- 海市蜃楼 tick 全程 try/catch 并写日志，异常被隔离，不会中断服务器。

@@ -90,7 +90,12 @@ public class EntityEvent {
    @SubscribeEvent
    public static void onMiragePlayerTick(PlayerTickEvent event) {
       if (event.phase == Phase.END && event.player instanceof ServerPlayer serverPlayer) {
-         MirageServerManager.tick(serverPlayer);
+         try {
+            MirageServerManager.tick(serverPlayer);
+         } catch (Throwable t) {
+            org.slf4j.LoggerFactory.getLogger("ring_of_the_hundred_benedictions")
+               .error("[AHB] 海市蜃楼 tick 异常（已隔离，不会中断服务器）", t);
+         }
       }
    }
 
