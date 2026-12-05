@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()0%概率被雷击中"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/thunderbound_oath"
 }

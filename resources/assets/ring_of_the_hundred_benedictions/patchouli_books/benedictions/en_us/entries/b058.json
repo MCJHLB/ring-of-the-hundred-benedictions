@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()玩家的近战攻击可以穿透方块进行判定"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/no_shelter"
 }

@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()附魔台所得的的附魔效果翻倍"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/greedy_tome"
 }

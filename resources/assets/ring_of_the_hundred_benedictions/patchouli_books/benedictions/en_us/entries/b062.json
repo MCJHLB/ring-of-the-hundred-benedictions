@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()作物施肥时概率翻倍提升生长阶段，施肥越多概率越大"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/overzealous_growth"
 }

@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()重生后获得正面效果60秒"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/neurological_degeneration"
 }

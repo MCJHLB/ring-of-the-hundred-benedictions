@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()挖掘矿物时时运附魔概率效果翻倍"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/bad_luck"
 }

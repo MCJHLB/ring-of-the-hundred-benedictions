@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()为玩家添加远程保护机制和近战减伤"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/distant_deflection"
 }

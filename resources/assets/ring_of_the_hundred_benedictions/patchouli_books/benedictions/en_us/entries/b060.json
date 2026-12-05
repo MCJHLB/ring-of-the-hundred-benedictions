@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()玩家背包内存放的物品超过一定数量，移动速度、摔落伤害会随超出的物品数量而增加"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/overburdened"
 }

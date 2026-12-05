@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()当玩家每天对同一种武器附魔次数过多后，附魔效果的等级上升"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/endless_quiz"
 }

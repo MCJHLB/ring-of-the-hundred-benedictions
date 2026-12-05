@@ -774,5 +774,11 @@
   "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieAttackBonus": "Might of Taotie — Attack Damage Per Tier",
   "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieAttackBonus.@Tooltip": "Attack damage gained per tier Configures Attack Damage Per Tier.",
   "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks": "Might of Taotie — Max Tier",
-  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks.@Tooltip": "Maximum tier of this blessing Configures Max Tier."
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks.@Tooltip": "Maximum tier of this blessing Configures Max Tier.",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.abandonedByPoseidonOreChance": "Abandoned by Poseidon: Ore Chance",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.abandonedByPoseidonOreChance.@Tooltip": "Chance for fishing up ore. Option: ore chance.",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.enableCurseOfMisfortune": "Enable Curse of Misfortune",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.enableCurseOfMisfortune.@Tooltip": "Toggle the \"Curse of Misfortune\" benediction.",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.curseOfMisfortuneRolls": "Curse of Misfortune: Rolls",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.curseOfMisfortuneRolls.@Tooltip": "Extra loot rolls granted by the benediction. Option: rolls."
 }

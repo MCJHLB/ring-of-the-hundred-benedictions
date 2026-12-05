@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()与村民交易完物品后概率被换成双倍于交易价格的绿宝石"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/dodgy_merchant"
 }

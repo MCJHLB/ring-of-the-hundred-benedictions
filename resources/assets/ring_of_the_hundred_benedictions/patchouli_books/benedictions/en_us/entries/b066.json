@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()你每获得一个正面buff，缩短你身上已有的debuff的时长，并延长你身上buff的时长"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/potion_conflicts"
 }

@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()怪物要轮流使用不同攻击手段才可对玩家造成伤害"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/patterned_assault"
 }

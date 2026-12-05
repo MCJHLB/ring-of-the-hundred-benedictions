@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()玩家自身可发光"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/starry_path"
 }

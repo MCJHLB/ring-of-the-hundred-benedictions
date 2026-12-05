@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()村民的高级交易时如果在y>0的方块上将会有10%的优惠"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/customs_clearance"
 }

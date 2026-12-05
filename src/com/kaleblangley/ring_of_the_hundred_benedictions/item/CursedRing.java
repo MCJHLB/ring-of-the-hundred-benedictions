@@ -4,6 +4,7 @@ import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.kaleblangley.ring_of_the_hundred_benedictions.advancement.CurseAdvancementManager;
 import com.kaleblangley.ring_of_the_hundred_benedictions.config.ModConfigManager;
+import com.kaleblangley.ring_of_the_hundred_benedictions.util.BenedictionSupport;
 import com.kaleblangley.ring_of_the_hundred_benedictions.util.RingUtil;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,10 +45,12 @@ public class CursedRing extends Item implements ICurioItem {
    }
 
    public void onUnequip(SlotContext slotContext, ItemStack newStack, ItemStack stack) {
-
    }
 
    public boolean canEquip(SlotContext slotContext, ItemStack stack) {
+      if (!BenedictionSupport.isRingSlot(slotContext)) {
+         return false;
+      }
       LivingEntity livingEntity = slotContext.entity();
       if (RingUtil.isEquipRing(livingEntity) && livingEntity instanceof ServerPlayer serverPlayer) {
          serverPlayer.m_213846_(Component.m_237115_("message.ring_of_the_hundred_benedictions.same"));

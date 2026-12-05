@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()盾牌在玩家身上的任何位置皆可使用"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/shield_on_the_right"
 }

@@ -16,6 +16,7 @@ import com.kaleblangley.ring_of_the_hundred_benedictions.init.ModEventKeys;
 import com.kaleblangley.ring_of_the_hundred_benedictions.init.ModPlayerEventKeys;
 import com.kaleblangley.ring_of_the_hundred_benedictions.init.ModTag;
 import com.kaleblangley.ring_of_the_hundred_benedictions.item.CursedRing;
+import com.kaleblangley.ring_of_the_hundred_benedictions.util.BenedictionSupport;
 import com.kaleblangley.ring_of_the_hundred_benedictions.util.RingUtil;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -35,6 +36,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -183,6 +185,17 @@ public class PlayerEvent {
          } else if (RingUtil.isRing(event.getFrom())) {
             player.m_150109_().f_35974_.forEach(itemStack -> RingUtil.setCurseMaxSizeCapability(itemStack, 0));
          }
+
+         if (!RingUtil.isEquipRing(player)) {
+            BenedictionSupport.clearGrantedEffects(player);
+         }
+      }
+   }
+
+   @SubscribeEvent
+   public static void onPlayerLoggedIn(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+      if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+         BenedictionSupport.giveStarterKit(serverPlayer);
       }
    }
 
@@ -1043,6 +1056,8 @@ public class PlayerEvent {
             tickHollowStomach(player);
             tickStarryPath(player);
             tickEndingMoment(player);
+            BenedictionSupport.tickSlowHostiles(player);
+            BenedictionSupport.clearSlowFallingInPortal(player);
             tickFoodComa(player, gameTime);
             tickSlipperyBlessings(player);
             if (RingUtil.configAndRing(player, ModConfigManager.getConfig().enableHypocrisyBody)) {
@@ -2098,12 +2113,44 @@ public class PlayerEvent {
    }
 
    private static void tickStarryPath(Player player) {
-      if (RingUtil.configAndRing(player, ModConfigManager.getConfig().enableStarryPath)) {
-         MobEffect glowing = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("minecraft", "glowing"));
-         if (glowing != null) {
-            player.m_7292_(new MobEffectInstance(glowing, 200, 0, false, false, true));
+      if (!RingUtil.configAndRing(player, ModConfigManager.getConfig().enableStarryPath)
+         || !BenedictionSupport.isGateOpen(player, "starry_path")) {
+         return;
+      }
+      MobEffect glowing = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("minecraft", "glowing"));
+      if (glowing != null) {
+         player.m_7292_(new MobEffectInstance(glowing, 200, 0, false, false, true));
+      }
+      // 星光大道：脚下的星尘光带 + 周身环绕星点，随玩家移动拖出星河
+      if (player.m_9236_() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+         net.minecraft.core.particles.ParticleOptions trail = particle("end_rod");
+         net.minecraft.core.particles.ParticleOptions orbit = particle("electric_spark");
+         double x = player.m_20185_();
+         double y = player.m_20186_();
+         double z = player.m_20189_();
+         if (trail != null) {
+            serverLevel.m_8767_(trail, x, y + 0.12, z, 4, 0.6, 0.06, 0.6, 0.01);
+         }
+         if (orbit != null && player.f_19797_ % 2 == 0) {
+            double angle = Math.toRadians(player.f_19797_ * 18 % 360);
+            serverLevel.m_8767_(
+               orbit,
+               x + Math.cos(angle) * 1.1,
+               y + 0.9 + Math.sin(angle * 2.0) * 0.4,
+               z + Math.sin(angle) * 1.1,
+               1,
+               0.02,
+               0.02,
+               0.02,
+               0.0
+            );
          }
       }
+   }
+
+   private static net.minecraft.core.particles.ParticleOptions particle(String id) {
+      net.minecraft.core.particles.ParticleType<?> type = ForgeRegistries.PARTICLE_TYPES.getValue(new ResourceLocation("minecraft", id));
+      return type instanceof net.minecraft.core.particles.ParticleOptions options ? options : null;
    }
 
    private static void tickEndingMoment(Player player) {

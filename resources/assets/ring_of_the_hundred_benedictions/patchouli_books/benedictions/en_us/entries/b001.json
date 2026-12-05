@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()钓上来的是矿石概率大幅度提高"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/abandoned_by_poseidon"
 }

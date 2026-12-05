@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()处于下界濒死时被攻击会使攻击者死亡"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/lava_sacrifice"
 }

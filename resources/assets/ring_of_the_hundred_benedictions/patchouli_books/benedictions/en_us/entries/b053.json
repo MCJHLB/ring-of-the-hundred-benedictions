@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()将探险者地图和指南针丢在一起将会被传送到目标地点"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/lost_direction"
 }

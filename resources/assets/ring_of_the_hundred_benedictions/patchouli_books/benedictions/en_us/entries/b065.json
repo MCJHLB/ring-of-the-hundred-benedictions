@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()夜晚不会在你附近生成幻翼；靠近的幻翼会被驱散"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/phantom_gift"
 }

@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()概率看到远处出现结构，但并不是真的直接传送到该建筑/结构，若非海市蜃楼，不改变原珍珠效果"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/mirage"
 }

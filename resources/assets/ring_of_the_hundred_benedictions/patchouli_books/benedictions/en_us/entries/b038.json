@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()砂轮会增加耐久值"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/grinding_wear"
 }

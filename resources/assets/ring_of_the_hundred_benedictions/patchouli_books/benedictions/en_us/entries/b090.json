@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()附近对玩家有仇恨的生物越多，玩家的攻击伤害越高"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/united_adversaries"
 }

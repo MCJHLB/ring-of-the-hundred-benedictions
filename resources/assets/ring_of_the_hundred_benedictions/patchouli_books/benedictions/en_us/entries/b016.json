@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()钓鱼有概率钓上来好东西"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/depth_charge"
 }

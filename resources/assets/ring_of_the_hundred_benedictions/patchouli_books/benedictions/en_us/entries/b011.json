@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()玩家在地上走有几率催熟农作物"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/clumsy_farmer"
 }

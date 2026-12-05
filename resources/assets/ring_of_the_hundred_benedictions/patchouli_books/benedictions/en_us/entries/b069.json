@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()氧气值增加"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/pulmonary_fibrosis"
 }

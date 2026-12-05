@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()玩家潜行时，攻击的伤害翻倍"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/exposed_weakness"
 }

@@ -27,7 +27,7 @@ public class ModConfig implements ConfigData {
    @Tooltip
    public boolean enableBackpackLimit = true;
    @Tooltip
-   public int maxStackSize = 24;
+   public int maxStackSize = 512;
    @Tooltip
    public boolean enableFullPower = true;
    @Tooltip
@@ -39,9 +39,9 @@ public class ModConfig implements ConfigData {
    @Tooltip
    public double maximumBreathY = 130.0;
    @Tooltip
-   public boolean endCanBreath = false;
+   public boolean endCanBreath = true;
    @Tooltip
-   public boolean netherCanBreath = false;
+   public boolean netherCanBreath = true;
    @Tooltip
    public boolean enableSleeplessNights = true;
    @Tooltip
@@ -623,7 +623,7 @@ public class ModConfig implements ConfigData {
    @Tooltip
    public boolean enableTaotieMight = true;
    @Tooltip
-   public int taotieUniqueFoodsPerBonus = 8;
+   public int taotieUniqueFoodsPerBonus = 1;
    @Tooltip
    public double taotieHealthBonus = 2.0;
    @Tooltip

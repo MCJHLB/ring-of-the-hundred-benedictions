@@ -774,5 +774,11 @@
   "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieAttackBonus": "饕餮之力：每级攻击力加成",
   "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieAttackBonus.@Tooltip": "每级提升的攻击力 配置项：每级攻击力加成。",
   "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks": "饕餮之力：最高等级",
-  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks.@Tooltip": "该神祝最多叠加的等级 配置项：最高等级。"
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.taotieMaxStacks.@Tooltip": "该神祝最多叠加的等级 配置项：最高等级。",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.abandonedByPoseidonOreChance": "海神之子：钓上矿石概率",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.abandonedByPoseidonOreChance.@Tooltip": "钓上来的是矿石概率大幅度提高 配置项：钓上矿石概率。",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.enableCurseOfMisfortune": "启用厄运缠身",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.enableCurseOfMisfortune.@Tooltip": "启用或禁用“厄运缠身”神祝。",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.curseOfMisfortuneRolls": "厄运缠身：重掷次数",
+  "text.autoconfig.ring_of_the_hundred_benedictions.option.curseOfMisfortuneRolls.@Tooltip": "每次战利品判定额外重掷的次数，配置项：重掷次数。"
 }

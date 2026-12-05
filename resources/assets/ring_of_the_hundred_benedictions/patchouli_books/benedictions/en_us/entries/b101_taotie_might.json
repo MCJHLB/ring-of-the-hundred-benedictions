@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()每累计吃下若干种不同的食物，永久提升最大生命、护甲与攻击力；摘下戒指后加成暂时失效，重新戴上即恢复。"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/taotie_might"
 }

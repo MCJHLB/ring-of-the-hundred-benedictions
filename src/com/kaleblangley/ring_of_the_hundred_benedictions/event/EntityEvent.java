@@ -816,11 +816,10 @@ public class EntityEvent {
                }
             }
 
-            if (RingUtil.configAndRing(player, ModConfigManager.getConfig().enableJustifiedCombat)) {
-               if (event.getTarget() instanceof LivingEntity target && !hasJustifiedAttacker(player, target)) {
-                  event.setCanceled(true);
-                  CurseAdvancementManager.trigger(player, "justified_combat");
-               }
+            if (RingUtil.configAndRing(player, ModConfigManager.getConfig().enableJustifiedCombat)
+               && event.getTarget() instanceof LivingEntity) {
+               // 2.1.0：神祝版「正当战斗」不再限制目标，可攻击中立、友好生物以及史莱姆分裂体
+               CurseAdvancementManager.trigger(player, "justified_combat");
             }
          }
       }

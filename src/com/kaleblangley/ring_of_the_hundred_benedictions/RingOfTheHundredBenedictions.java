@@ -26,6 +26,14 @@ public class RingOfTheHundredBenedictions {
    public RingOfTheHundredBenedictions() {
       IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
       AutoConfig.register(ModConfig.class, Toml4jConfigSerializer::new);
+      if (net.minecraftforge.fml.ModList.get().isLoaded("foodstats")) {
+         LOGGER.warn("[AHB] 检测到 foodstats：两者的食物永久加成会重复叠加，已自动关闭「饕餮之力」");
+         ModConfig config = AutoConfig.getConfigHolder(ModConfig.class).getConfig();
+         if (config.enableTaotieMight) {
+            config.enableTaotieMight = false;
+            AutoConfig.getConfigHolder(ModConfig.class).save();
+         }
+      }
       DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientConfigScreen::register);
       ModNetwork.register();
       ModBlock.BLOCKS.register(modEventBus);

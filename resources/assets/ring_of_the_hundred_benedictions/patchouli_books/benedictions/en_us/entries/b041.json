@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()击杀怪物后，概率性会原地生成一个头顶有花的铁傀儡"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/horde_mind"
 }

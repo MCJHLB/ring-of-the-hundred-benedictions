@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()受到伤害概率获得临时血量"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/bleeding_wound"
 }

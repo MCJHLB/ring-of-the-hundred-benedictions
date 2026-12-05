@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()打上盔甲纹饰的盔甲所有效果翻倍"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/lavish_taste"
 }

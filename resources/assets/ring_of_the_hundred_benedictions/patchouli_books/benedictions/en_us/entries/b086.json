@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()通过传送门时有概率被传送到目标的任意附近位置"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/time_distortion"
 }

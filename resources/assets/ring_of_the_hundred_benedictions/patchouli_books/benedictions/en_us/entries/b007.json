@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()合成的物品概率增加耐久上限或数量"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/befuddled_artisan"
 }

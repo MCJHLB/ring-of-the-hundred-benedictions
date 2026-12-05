@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()使用治疗道具时，若有效果残留，则使玩家下次受伤时继承该效果"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/overhealing"
 }

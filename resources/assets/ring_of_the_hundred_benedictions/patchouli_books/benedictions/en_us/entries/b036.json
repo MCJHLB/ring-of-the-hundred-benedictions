@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()宝箱中开出的高级战利品数量翻倍"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/greedy_lock"
 }

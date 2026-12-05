@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()敌人对你造成伤害更少"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/weakened_strikes"
 }

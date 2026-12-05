@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()雨天方块阻力减小"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/ice_rink"
 }

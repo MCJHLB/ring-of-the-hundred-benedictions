@@ -16,5 +16,6 @@
       "type": "text",
       "text": "$(#C9A227)神祝内容：$()武器随时都可以以满蓄力状态使用"
     }
-  ]
+  ],
+  "advancement": "ring_of_the_hundred_benedictions:benedictions/full_power"
 }
