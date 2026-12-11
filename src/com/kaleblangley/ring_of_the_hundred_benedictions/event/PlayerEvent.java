@@ -226,10 +226,9 @@ public class PlayerEvent {
       boolean active = RingUtil.configAndRing(player, ModConfigManager.getConfig().enableBackpackLimit);
       int limit = active ? Math.max(64, Math.min(1024, ModConfigManager.getConfig().maxStackSize)) : 0;
 
-      for (ItemStack stack : player.m_150109_().f_35974_) {
-         if (!stack.m_41619_()) {
-            RingUtil.setCurseMaxSizeCapability(stack, limit);
-         }
+      // 只在全局上限变化时才落一次值，避免每 10 tick 刷一遍整个背包
+      if (com.kaleblangley.ring_of_the_hundred_benedictions.util.StackLimit.get() != limit) {
+         com.kaleblangley.ring_of_the_hundred_benedictions.util.StackLimit.set(limit);
       }
    }
 
@@ -2146,7 +2145,6 @@ public class PlayerEvent {
          return;
       }
       int tick = player.f_19797_;
-      // 发光 20 tick 续一次，粒子 2 tick 一批——效果不变，开销降到原来的 1/10 到 1/2
       if (tick % 20 == 0) {
          MobEffect glowing = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("minecraft", "glowing"));
          if (glowing != null) {
@@ -2156,30 +2154,129 @@ public class PlayerEvent {
       if (tick % 2 != 0) {
          return;
       }
-      if (player.m_9236_() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
-         net.minecraft.core.particles.ParticleOptions trail = particle("end_rod");
-         net.minecraft.core.particles.ParticleOptions orbit = particle("electric_spark");
-         double x = player.m_20185_();
-         double y = player.m_20186_();
-         double z = player.m_20189_();
-         if (trail != null) {
-            serverLevel.m_8767_(trail, x, y + 0.12, z, 3, 0.6, 0.06, 0.6, 0.01);
+      if (!(player.m_9236_() instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
+         return;
+      }
+
+      // 以玩家朝向为轴：脚下向身后 10 格、向身前最多 5 区块，贴着地面铺一条彩虹光路
+      float yaw = (float)Math.toRadians(player.m_146908_());
+      double fx = -Math.sin(yaw);
+      double fz = Math.cos(yaw);
+      double lx = -fz;
+      double lz = fx;
+      double px = player.m_20185_();
+      double pz = player.m_20189_();
+      final int back = 10;
+      final int forward = 80;
+      final double halfWidth = 2.5;
+      final double step = 1.5;
+      int rowIndex = 0;
+      int parity = tick / 2 & 1;
+
+      for (double d = -back; d <= forward; d += step) {
+         rowIndex++;
+         if ((rowIndex & 1) != parity) {
+            continue;
          }
-         if (orbit != null && tick % 4 == 0) {
-            double angle = Math.toRadians(tick * 18 % 360);
+
+         double fade = starryPathFade(d, back, forward);
+         if (fade <= 0.05) {
+            continue;
+         }
+
+         for (int lane = 0; lane < 4; lane++) {
+            double u = lane / 3.0 * 2.0 - 1.0;
+            if (serverLevel.f_46441_.m_188501_() > fade) {
+               continue;
+            }
+
+            double wx = px + fx * d + lx * u * halfWidth;
+            double wz = pz + fz * d + lz * u * halfWidth;
+            int groundY = serverLevel.m_5452_(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, new net.minecraft.core.BlockPos((int)Math.floor(wx), 0, (int)Math.floor(wz))).m_123342_();
+            double wy = groundY + 0.06;
+
+            org.joml.Vector3f color = rainbowColor((u + 1.0) / 2.0);
+            float scale = (float)(0.85 * (0.55 + 0.45 * fade));
             serverLevel.m_8767_(
-               orbit,
-               x + Math.cos(angle) * 1.1,
-               y + 0.9 + Math.sin(angle * 2.0) * 0.4,
-               z + Math.sin(angle) * 1.1,
+               new net.minecraft.core.particles.DustParticleOptions(color, scale),
+               wx,
+               wy,
+               wz,
                1,
-               0.02,
-               0.02,
-               0.02,
+               0.04,
+               0.0,
+               0.04,
                0.0
             );
          }
+
+         if (serverLevel.f_46441_.m_188501_() < 0.12 * fade) {
+            net.minecraft.core.particles.ParticleOptions star = particle("end_rod");
+            if (star != null) {
+               double wx = px + fx * d + lx * (serverLevel.f_46441_.m_188501_() * 2.0 - 1.0) * halfWidth;
+               double wz = pz + fz * d + lz * (serverLevel.f_46441_.m_188501_() * 2.0 - 1.0) * halfWidth;
+               int gy = serverLevel.m_5452_(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, new net.minecraft.core.BlockPos((int)Math.floor(wx), 0, (int)Math.floor(wz))).m_123342_();
+               serverLevel.m_8767_(star, wx, gy + 0.15, wz, 1, 0.02, 0.01, 0.02, 0.0);
+            }
+         }
       }
+   }
+
+   /** 身后 10 格与前 2 区块内维持满亮，之后线性渐隐到第 5 区块消失。 */
+   private static double starryPathFade(double d, int back, int forward) {
+      if (d < 0.0) {
+         return Math.max(0.0, 1.0 + d / back);
+      }
+      double full = 32.0;
+      if (d <= full) {
+         return 1.0;
+      }
+      double tail = Math.max(full + 1.0, forward);
+      return Math.max(0.0, 1.0 - (d - full) / (tail - full));
+   }
+
+   /** 横向位置 0~1 映射到彩虹色。 */
+   private static org.joml.Vector3f rainbowColor(double t) {
+      double h = Math.max(0.0, Math.min(0.9999, t)) * 6.0;
+      int sector = (int)h;
+      double f = h - sector;
+      double q = 1.0 - f;
+      double r;
+      double g;
+      double b;
+      switch (sector) {
+         case 0 -> {
+            r = 1.0;
+            g = f;
+            b = 0.0;
+         }
+         case 1 -> {
+            r = q;
+            g = 1.0;
+            b = 0.0;
+         }
+         case 2 -> {
+            r = 0.0;
+            g = 1.0;
+            b = f;
+         }
+         case 3 -> {
+            r = 0.0;
+            g = q;
+            b = 1.0;
+         }
+         case 4 -> {
+            r = f;
+            g = 0.0;
+            b = 1.0;
+         }
+         default -> {
+            r = 1.0;
+            g = 0.0;
+            b = q;
+         }
+      }
+      return new org.joml.Vector3f((float)r, (float)g, (float)b);
    }
 
    private static net.minecraft.core.particles.ParticleOptions PARTICLE_TRAIL;

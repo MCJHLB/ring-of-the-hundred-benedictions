@@ -1,41 +1,41 @@
 package com.kaleblangley.ring_of_the_hundred_benedictions.mixin.items;
 
-import com.kaleblangley.ring_of_the_hundred_benedictions.capability.CurseMaxSizeProvider;
-import com.kaleblangley.ring_of_the_hundred_benedictions.capability.ICurseMaxSize;
+import com.kaleblangley.ring_of_the_hundred_benedictions.util.StackLimit;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.capabilities.CapabilityProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * 只读能力值，不做任何配置类/物品类的联动调用。
- * 上限的具体数值由 RingUtil.backpackLimitSizeModify 写入能力时决定，
- * 这里仅做防御性 clamp，避免旧存档里残留的 Integer.MAX_VALUE 变成 2147481657。
- * 注意：此方法会在区块反序列化等底层路径上被调用，绝不能访问 ModConfigManager 之类的
- * 需要 Cloth Config 初始化的类，否则会在世界加载阶段触发类初始化死锁（2.1.3 的教训）。
+ * 背包扩充：把堆叠上限真正抬到配置值。
+ * 用 RETURN 注入改写原返回值，避免在 HEAD 里重复调用自身导致递归。
+ * 只读一个静态整数，绝不在这一层访问配置类，否则区块反序列化时会炸类初始化。
+ * 有耐久的物品（工具/武器/护甲）保持原上限，避免耐久条与堆叠逻辑打架。
  */
 @Mixin(value = {ItemStack.class}, priority = 1100)
-public class ItemStackMixin extends CapabilityProvider<ItemStack> {
-   protected ItemStackMixin(Class<ItemStack> baseClass) {
-      super(baseClass);
-   }
-
+public abstract class ItemStackMixin {
    @Inject(
       method = {"getMaxStackSize"},
-      at = {@At("HEAD")},
+      at = {@At("RETURN")},
       cancellable = true
    )
-   public void ring_of_the_hundred_benedictions$modifyStackSize(CallbackInfoReturnable<Integer> cir) {
-      int curseMaxSize = this.getCapability(CurseMaxSizeProvider.CURSE_MAX_SIZE)
-         .map(ICurseMaxSize::getCurseMaxSize)
-         .orElse(0);
-
-      if (curseMaxSize <= 0) {
+   private void ring_of_the_hundred_benedictions$modifyStackSize(CallbackInfoReturnable<Integer> cir) {
+      int limit = StackLimit.get();
+      if (limit <= 64) {
          return;
       }
 
-      cir.setReturnValue(Math.max(1, Math.min(1024, curseMaxSize)));
+      int vanilla = cir.getReturnValue();
+      if (vanilla <= 1 || vanilla >= limit) {
+         return;
+      }
+
+      ItemStack self = (ItemStack)(Object)this;
+      if (self.m_41763_()) {
+         return;
+      }
+
+      cir.setReturnValue(limit);
    }
 }

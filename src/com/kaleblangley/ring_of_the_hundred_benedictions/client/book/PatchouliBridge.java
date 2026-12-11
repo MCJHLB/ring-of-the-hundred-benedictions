@@ -10,6 +10,11 @@ final class PatchouliBridge {
    private PatchouliBridge() {
    }
 
+   static void register(String flagA, String flagB) {
+      PatchouliAPI.get().setConfigFlag(flagA, false);
+      PatchouliAPI.get().setConfigFlag(flagB, false);
+   }
+
    static void apply(String flagA, boolean valueA, String flagB, boolean valueB) {
       PatchouliAPI.get().setConfigFlag(flagA, valueA);
       PatchouliAPI.get().setConfigFlag(flagB, valueB);

@@ -106,7 +106,8 @@ public final class MirageServerManager {
          double maxDistance = Math.max(minDistance, ModConfigManager.getConfig().miragePlacementMaxDistance);
          double distance = Math.max(minDistance, Math.min(maxDistance, Math.max(realDistance, minDistance)));
          Rotation rotation = Rotation.m_221990_(player.m_217043_());
-         BlockPos origin = calculateOrigin(player, source.center.m_123342_(), source.template, rotation, direction, distance);
+         BlockPos rawOrigin = calculateOrigin(player, source.center.m_123342_(), source.template, rotation, direction, distance);
+         BlockPos origin = snapToGround(player.m_284548_(), rawOrigin);
          if (!tooCloseToExisting(state, origin, source.template, rotation)) {
             MirageServerManager.MirageInstance instance = new MirageServerManager.MirageInstance(
                nextInstanceId++,
@@ -257,6 +258,20 @@ public final class MirageServerManager {
       int width = rotatedWidth(template, rotation);
       int depth = rotatedDepth(template, rotation);
       return new BlockPos(centerX - width / 2, y, centerZ - depth / 2);
+   }
+
+   /**
+    * 海市蜃楼必须像"地面上真实存在"的假象，而不是浮在半空的玻璃块。
+    * 以目标点的地表高度替换原结构所在高度，让幻影贴合当前地形。
+    */
+   private static BlockPos snapToGround(ServerLevel level, BlockPos origin) {
+      int x = origin.m_123341_();
+      int z = origin.m_123343_();
+      int surface = level.m_5452_(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, new BlockPos(x, 0, z)).m_123342_();
+      if (surface <= level.m_141937_() + 2) {
+         return origin;
+      }
+      return new BlockPos(x, surface, z);
    }
 
    private static int rotatedWidth(MirageTemplateData template, Rotation rotation) {

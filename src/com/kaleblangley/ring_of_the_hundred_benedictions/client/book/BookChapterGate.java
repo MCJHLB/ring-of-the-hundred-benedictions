@@ -22,8 +22,8 @@ import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
  */
 @EventBusSubscriber(modid = "ring_of_the_hundred_benedictions", value = Dist.CLIENT, bus = Bus.FORGE)
 public final class BookChapterGate {
-   private static final String FLAG_BLESSINGS = "ahb_chapter_blessings";
-   private static final String FLAG_CURSES = "ahb_chapter_curses";
+   static final String FLAG_BLESSINGS = "ahb_chapter_blessings";
+   static final String FLAG_CURSES = "ahb_chapter_curses";
    private static int tick;
    private static Boolean lastBlessings;
    private static Boolean lastCurses;
@@ -37,7 +37,15 @@ public final class BookChapterGate {
          return;
       }
       boolean hasPatchouli = ModList.get().isLoaded("patchouli");
-      if (!hasPatchouli || ++tick % 20 != 0) {
+      if (!hasPatchouli) {
+         return;
+      }
+
+      int now = ++tick;
+      if (now % 40 == 0) {
+         BookProgressSync.sync();
+      }
+      if (now % 20 != 0) {
          return;
       }
       LocalPlayer player = Minecraft.m_91087_().f_91074_;

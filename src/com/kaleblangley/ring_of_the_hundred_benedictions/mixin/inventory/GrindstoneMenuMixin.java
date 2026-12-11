@@ -21,6 +21,10 @@ public class GrindstoneMenuMixin {
    )
    private void ring_of_the_hundred_benedictions$grindingWear(CallbackInfo ci) {
       GrindstoneMenu menu = (GrindstoneMenu)(Object)this;
+      // 只处理真正的砂轮：拆解台等继承 GrindstoneMenu 的机器不参与，避免"没碰砂轮却触发打磨修复"
+      if (menu.getClass() != GrindstoneMenu.class) {
+         return;
+      }
       Slot resultSlot = menu.m_38853_(2);
       ItemStack result = resultSlot.m_7993_();
       if (!result.m_41619_() && result.m_41763_()) {
