@@ -45,6 +45,7 @@ Minecraft Forge 1.20.1 mod — a derivative of **Ring of the Hundred Curses** (o
 - Mirage：修复 `MirageTemplateData.calculateHash` 中 `(long)(Object)this.sizeX` 的错误强转（`ClassCastException: Integer cannot be cast to Long`），老存档进入不再崩服；`tick` 全程 try/catch，异常只写日志。
 - 堆叠：不再向能力写入 `Integer.MAX_VALUE`，上限读 `maxStackSize`（默认 512，限制 64~1024）；每 10 tick 扫描背包刷新，拾取/合并/快捷移动一致生效，不可堆叠物品不受影响。`ItemStack.getMaxStackSize` 的 mixin 只读能力值并 clamp，不访问配置类，避免区块反序列化时的类初始化死锁。
 - 礼仪之邦：玩家未先攻击的怪物不再锁定玩家为目标，其伤害归零并触发进度；玩家先手过的怪物照常造成伤害。
+- 药水冲突（第三轮）：`onPotionConflicts` 读取 `potionConflictsBeneficialDurationMultiplier` / `potionConflictsHarmfulDurationMultiplier` 配置项（此前写死、配置未生效），忽略本模组自身施加的效果并加 20 tick 冷却，改写前不再先 `removeEffect`，避免效果栏在 3/4/5 之间闪烁；`updateFeastOrFamine` 改为边沿触发，仅在进入状态或既有 saturation 过期缺失时施加，不再每 tick 重复 add/remove。
 
 ## Attribution
 
