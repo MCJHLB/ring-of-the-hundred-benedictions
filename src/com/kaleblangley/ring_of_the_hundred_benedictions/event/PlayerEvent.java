@@ -19,10 +19,13 @@ import com.kaleblangley.ring_of_the_hundred_benedictions.item.CursedRing;
 import com.kaleblangley.ring_of_the_hundred_benedictions.util.BenedictionSupport;
 import com.kaleblangley.ring_of_the_hundred_benedictions.util.RingUtil;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.WeakHashMap;
 import java.util.Map.Entry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -125,6 +128,8 @@ import top.theillusivec4.curios.api.event.CurioChangeEvent;
 public class PlayerEvent {
    private static final List<MobEffect> HARMFUL_EFFECTS;
    private static final List<UUID> POTION_CONFLICT_GUARD = new ArrayList<>();
+   private static final Set<MobEffectInstance> OWN_EFFECT_INSTANCES = Collections.newSetFromMap(new WeakHashMap<>());
+   private static final long POTION_CONFLICT_COOLDOWN = 20L;
 
    @SubscribeEvent
    public static void onEatFood(EatEvent event) {
@@ -961,15 +966,29 @@ public class PlayerEvent {
          && !player.m_9236_().f_46443_
          && RingUtil.configAndRing(player, ModConfigManager.getConfig().enablePotionConflicts)) {
          MobEffectInstance addedEffect = event.getEffectInstance();
+         if (addedEffect == null) {
+            return;
+         }
+
+         // 忽略本模组自身施加的效果（本模组注册效果 + 饱腹盛世施加的 vanilla saturation）
+         if (isOwnEffect(addedEffect)) {
+            return;
+         }
+
+         // 冷却：只挡同 tick 递归不够，跨 tick 反复改写会让效果集合在 3/4/5 之间反复闪烁
+         CompoundTag data = player.getPersistentData();
+         long gameTime = player.m_9236_().m_46467_();
+         long cooldownEnd = data.m_128454_("PotionConflictCooldownEnd");
+         if (cooldownEnd > gameTime) {
+            return;
+         }
+
          if (addedEffect.m_19544_().m_19483_() != MobEffectCategory.BENEFICIAL) {
             return;
          }
 
-         float beneficialMultiplier = 2.0F;
-         float harmfulMultiplier = 0.5F;
-         if (POTION_CONFLICT_GUARD.contains(player.m_20148_())) {
-            return;
-         }
+         float beneficialMultiplier = Math.max(0.0F, ModConfigManager.getConfig().potionConflictsBeneficialDurationMultiplier);
+         float harmfulMultiplier = Math.max(0.0F, ModConfigManager.getConfig().potionConflictsHarmfulDurationMultiplier);
 
          List<MobEffectInstance> replacements = new ArrayList<>();
 
@@ -999,10 +1018,10 @@ public class PlayerEvent {
 
          try {
             for (MobEffectInstance replacement : replacements) {
-               player.m_21195_(replacement.m_19544_());
+               // 不再先 removeEffect：addEffect 会直接覆盖同名效果，先移除反而造成效果栏闪烁
                player.m_7292_(replacement);
             }
-
+            data.m_128356_("PotionConflictCooldownEnd", gameTime + POTION_CONFLICT_COOLDOWN);
             CurseAdvancementManager.trigger(player, "potion_conflicts");
          } finally {
             POTION_CONFLICT_GUARD.remove(player.m_20148_());
@@ -1010,6 +1029,14 @@ public class PlayerEvent {
 
          return;
       }
+   }
+
+   private static boolean isOwnEffect(MobEffectInstance instance) {
+      if (OWN_EFFECT_INSTANCES.contains(instance)) {
+         return true;
+      }
+      ResourceLocation key = ForgeRegistries.MOB_EFFECTS.getKey(instance.m_19544_());
+      return key != null && key.m_135827_().equals("ring_of_the_hundred_benedictions");
    }
 
    @SubscribeEvent
@@ -1394,22 +1421,50 @@ public class PlayerEvent {
    }
 
    private static void updateFeastOrFamine(Player player) {
-      if (RingUtil.configAndRing(player, ModConfigManager.getConfig().enableFeastOrFamine)) {
-         FoodData foodData = player.m_36324_();
-         int foodLevel = foodData.m_38702_();
-         float saturation = foodData.m_38722_();
-         boolean famine = foodLevel <= ModConfigManager.getConfig().feastOrFamineLowFoodLevel
-            || saturation <= ModConfigManager.getConfig().feastOrFamineLowSaturation;
-         boolean feast = foodLevel >= ModConfigManager.getConfig().feastOrFamineHighFoodLevel
-            || saturation >= ModConfigManager.getConfig().feastOrFamineHighSaturation;
-         int duration = Math.max(1, ModConfigManager.getConfig().feastOrFamineDebuffDuration);
-         int amplifier = Math.max(0, ModConfigManager.getConfig().feastOrFamineDebuffAmplifier);
-         if (famine || feast) {
-            net.minecraft.world.effect.MobEffect saturationEffect = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("minecraft", "saturation"));
-            if (saturationEffect != null && player.m_7292_(new MobEffectInstance(saturationEffect, duration * 20, amplifier, false, false))) {
-               CurseAdvancementManager.trigger(player, "feast_or_famine");
-            }
+      if (!RingUtil.configAndRing(player, ModConfigManager.getConfig().enableFeastOrFamine)) {
+         player.getPersistentData().m_128473_("FeastFamineActive");
+         return;
+      }
+      FoodData foodData = player.m_36324_();
+      int foodLevel = foodData.m_38702_();
+      float saturation = foodData.m_38722_();
+      boolean famine = foodLevel <= ModConfigManager.getConfig().feastOrFamineLowFoodLevel
+         || saturation <= ModConfigManager.getConfig().feastOrFamineLowSaturation;
+      boolean feast = foodLevel >= ModConfigManager.getConfig().feastOrFamineHighFoodLevel
+         || saturation >= ModConfigManager.getConfig().feastOrFamineHighSaturation;
+      boolean active = famine || feast;
+
+      CompoundTag data = player.getPersistentData();
+      if (!active) {
+         data.m_128473_("FeastFamineActive");
+         return;
+      }
+
+      net.minecraft.world.effect.MobEffect saturationEffect = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("minecraft", "saturation"));
+      if (saturationEffect == null) {
+         return;
+      }
+
+      // 边沿触发：仅在进入状态、或既有效果已过期缺失时施加，不再每 tick 重复 add/remove
+      boolean alreadyActive = data.m_128441_("FeastFamineActive");
+      boolean hasSaturation = false;
+      for (MobEffectInstance existing : player.m_21220_()) {
+         if (existing.m_19544_() == saturationEffect) {
+            hasSaturation = true;
+            break;
          }
+      }
+      if (alreadyActive && hasSaturation) {
+         return;
+      }
+
+      int duration = Math.max(1, ModConfigManager.getConfig().feastOrFamineDebuffDuration);
+      int amplifier = Math.max(0, ModConfigManager.getConfig().feastOrFamineDebuffAmplifier);
+      MobEffectInstance saturationInstance = new MobEffectInstance(saturationEffect, duration * 20, amplifier, false, false);
+      if (player.m_7292_(saturationInstance)) {
+         OWN_EFFECT_INSTANCES.add(saturationInstance);
+         data.m_128356_("FeastFamineActive", 1);
+         CurseAdvancementManager.trigger(player, "feast_or_famine");
       }
    }
 
